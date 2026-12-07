@@ -22,7 +22,7 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 <div class="visual"><div class="visual-caption"><strong>Your next story is out there.</strong><small>Choose your people. We'll take it from here.</small></div></div>
 </section>
 <section class="panel" id="start">
-<aside class="panel-side"><div class="eyebrow">Start your journey</div><h2>First, a little about your plan.</h2><p>These details help us shape a group that feels right. You can change your choices before confirming.</p><div class="steps"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span></div></aside>
+<aside class="panel-side"><div class="eyebrow">Start your journey</div><h2>First, a little about your plan.</h2><p>These details help us shape a group that feels right. You can change your choices before confirming.</p><div class="steps"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span></div></aside>
 <div class="form-area">
 <div class="progress"><span id="step-title">01 / Your details</span><span id="step-count">Step 1 of 3</span></div>
 <form id="trip-form">
@@ -41,6 +41,27 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 <label class="field-label" for="strangers">How many new people would you like to meet?</label><div class="range-wrap"><input id="strangers" type="range" min="0" max="10" value="2"><output class="count" id="count">2</output></div><p class="hint">Choose how many additional people you would be comfortable joining your plan. You can select zero too.</p>
 <div class="field-label">Your plan</div><div class="summary" id="summary">Complete the previous steps to see your plan.</div>
 </section>
+<section class="screen" data-step="3">
+<label class="field-label">What kind of people would you enjoy having around?</label>
+<p class="hint">Choose the qualities that matter most. Select as many as you like.</p>
+<div class="choices" style="grid-template-columns:repeat(2,1fr)">
+<button class="choice" type="button" data-trait="Easygoing"><span class="emoji">😌</span><span><b>Easygoing</b><small>Relaxed, no unnecessary drama</small></span></button>
+<button class="choice" type="button" data-trait="Funny"><span class="emoji">😂</span><span><b>Funny & playful</b><small>Brings laughter and good energy</small></span></button>
+<button class="choice" type="button" data-trait="Open-minded"><span class="emoji">🌍</span><span><b>Open-minded</b><small>Respectful of different views</small></span></button>
+<button class="choice" type="button" data-trait="Adventurous"><span class="emoji">⚡</span><span><b>Up for anything</b><small>Spontaneous and adventurous</small></span></button>
+<button class="choice" type="button" data-trait="Good listener"><span class="emoji">👂</span><span><b>Good listener</b><small>Enjoys meaningful conversations</small></span></button>
+<button class="choice" type="button" data-trait="Social"><span class="emoji">🗣️</span><span><b>Social & outgoing</b><small>Enjoys meeting and talking to people</small></span></button>
+<button class="choice" type="button" data-trait="Considerate"><span class="emoji">🤝</span><span><b>Considerate</b><small>Thoughtful and dependable</small></span></button>
+<button class="choice" type="button" data-trait="Independent"><span class="emoji">🧭</span><span><b>Independent</b><small>Comfortable with personal space</small></span></button>
+</div>
+<label class="field-label">What group energy feels right?</label>
+<div class="choices" style="grid-template-columns:repeat(3,1fr)">
+<button class="choice" type="button" data-energy="Calm"><span class="emoji">🌿</span><span><b>Calm</b><small>Quiet & relaxed</small></span></button>
+<button class="choice" type="button" data-energy="Balanced"><span class="emoji">☀️</span><span><b>Balanced</b><small>A bit of everything</small></span></button>
+<button class="choice" type="button" data-energy="High-energy"><span class="emoji">🎉</span><span><b>High energy</b><small>Lively & energetic</small></span></button>
+</div>
+<p class="hint">Be honest. This helps us find people whose company feels comfortable—not just people who like the same things.</p>
+</section>
 <div class="actions"><button type="button" class="btn ghost" id="back" disabled>Back</button><button type="button" class="btn primary" id="next">Continue →</button></div>
 </form>
 </div>
@@ -51,16 +72,16 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 <script>
 const screens=[...document.querySelectorAll('.screen')],dots=[...document.querySelectorAll('.step-dot')];
 const title=document.getElementById('step-title'),countLabel=document.getElementById('step-count'),back=document.getElementById('back'),next=document.getElementById('next');
-let step=0,group='';
-const titles=['01 / Your details','02 / Your group','03 / Meet new people'];
+let step=0,group='',energy=''; const traits=new Set();
+const titles=['01 / Your details','02 / Your group','03 / Meet new people','04 / Your ideal company'];
 function show(){screens.forEach((s,i)=>s.classList.toggle('active',i===step));dots.forEach((d,i)=>d.classList.toggle('active',i<=step));title.textContent=titles[step];countLabel.textContent='Step '+(step+1)+' of 3';back.disabled=step===0;next.textContent=step===2?'Confirm my plan':'Continue →';if(step===2)updateSummary();}
-function valid(){if(step===0){const name=document.getElementById('name'),age=document.getElementById('age');if(!name.value.trim()){name.focus();return false}if(!age.value||Number(age.value)<18||Number(age.value)>100){age.focus();alert('Please enter an age between 18 and 100.');return false}}if(step===1&&!group){alert('Please choose Solo, Couple, or Friends.');return false}return true}
+function valid(){if(step===0){const name=document.getElementById('name'),age=document.getElementById('age');if(!name.value.trim()){name.focus();return false}if(!age.value||Number(age.value)<18||Number(age.value)>100){age.focus();alert('Please enter an age between 18 and 100.');return false}}if(step===1&&!group){alert('Please choose Solo, Couple, or Friends.');return false}if(step===3&&(!traits.size||!energy)){alert('Choose at least one quality and a group energy.');return false}return true}
 document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{group=b.dataset.group;document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('selected',x===b))}));
-const slider=document.getElementById('strangers'),out=document.getElementById('count');slider.addEventListener('input',()=>out.textContent=slider.value);
-function updateSummary(){const n=document.getElementById('name').value.trim(),a=document.getElementById('age').value;const how=slider.value;document.getElementById('summary').innerHTML='<strong>'+escapeHtml(n)+'</strong>, age '+a+'<br>Going: <strong>'+group+'</strong><br>New people to join: <strong>'+how+'</strong>';}
+document.querySelectorAll('[data-trait]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.trait;if(traits.has(t)){traits.delete(t);b.classList.remove('selected')}else{traits.add(t);b.classList.add('selected')}}));document.querySelectorAll('[data-energy]').forEach(b=>b.addEventListener('click',()=>{energy=b.dataset.energy;document.querySelectorAll('[data-energy]').forEach(x=>x.classList.toggle('selected',x===b))}));\nconst slider=document.getElementById('strangers'),out=document.getElementById('count');slider.addEventListener('input',()=>out.textContent=slider.value);
+function updateSummary(){const n=document.getElementById('name').value.trim(),a=document.getElementById('age').value;const how=slider.value;document.getElementById('summary').innerHTML='<strong>'+escapeHtml(n)+'</strong>, age '+a+'<br>Going: <strong>'+group+'</strong><br>New people to join: <strong>'+how+'</strong><br>Ideal company: <strong>'+[...traits].map(escapeHtml).join(', ')+'</strong><br>Group energy: <strong>'+escapeHtml(energy)+'</strong>';}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 back.addEventListener('click',()=>{if(step>0){step--;show()}});
-next.addEventListener('click',()=>{if(!valid())return;if(step<2){step++;show()}else{updateSummary();alert('Your plan is ready. Trip matching and booking will be added in the next stage.');}});
+next.addEventListener('click',()=>{if(!valid())return;if(step<2){step++;show()}else if(step===2){step++;show()}else{updateSummary();alert('Your preferences are saved in this demo. Matching will be added in a future stage.');}});
 show();
 </script>
 </body></html>
