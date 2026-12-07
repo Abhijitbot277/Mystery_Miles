@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<title>Roamly — Find your people. Go somewhere.</title>
+<style>
+:root{--navy:#101b2d;--navy2:#172840;--cream:#f6f1e8;--muted:#aab4c2;--gold:#e9b86e;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:auto;padding:28px 5vw 60px}.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:64px}.brand{font-size:22px;font-weight:850;letter-spacing:-.8px}.brand span{color:var(--gold)}.nav-note{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;font-weight:750;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(44px,6vw,76px);line-height:.99;letter-spacing:-.065em;margin:18px 0 20px;max-width:620px}.hero h1 em{font-style:normal;color:var(--gold)}.intro{font-size:16px;line-height:1.7;color:#b7c0cc;max-width:470px}.visual{min-height:440px;border:1px solid var(--line);border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(145deg,#233a53,#17283e 55%,#28374a);padding:28px;display:flex;align-items:end}.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}.visual:before{width:310px;height:310px;background:radial-gradient(circle at 40% 35%,#e9b86e 0 3%,#b8794c 4% 15%,#46677b 16% 42%,#20384d 70%);right:-25px;top:25px;opacity:.9}.visual:after{width:260px;height:260px;background:radial-gradient(circle at 45% 35%,#f3d6a1,#9d7759 34%,#314a5a 70%);left:-85px;top:125px;opacity:.6}.visual-caption{position:relative;z-index:1;background:rgba(9,20,34,.68);backdrop-filter:blur(12px);border:1px solid var(--line);padding:18px 20px;border-radius:18px;width:100%}.visual-caption strong{display:block;font-size:17px}.visual-caption small{color:#bdc7d2;display:block;margin-top:5px}
+.panel{margin-top:64px;background:#f7f3eb;color:#172235;border-radius:28px;padding:clamp(22px,4vw,42px);display:grid;grid-template-columns:.75fr 1.25fr;gap:34px}.panel-side h2{font-size:30px;letter-spacing:-.04em;line-height:1.08;margin:10px 0}.panel-side p{color:#657181;line-height:1.6;font-size:14px}.steps{display:flex;gap:8px;margin-top:28px}.step-dot{height:5px;flex:1;border-radius:9px;background:#d8d9d7}.step-dot.active{background:#c58a43}.form-area{min-width:0}.progress{display:flex;justify-content:space-between;color:#687384;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}.screen{display:none}.screen.active{display:block}.field-label{display:block;font-size:14px;font-weight:750;margin:18px 0 8px}.input{width:100%;border:1px solid #d9dce0;background:#fff;border-radius:12px;padding:14px 15px;color:#172235;outline:none}.input:focus{border-color:#b67c3c;box-shadow:0 0 0 3px #e9b86e33}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.choice{border:1px solid #d9dce0;background:#fff;color:#263347;border-radius:14px;padding:17px 12px;text-align:left;transition:.2s}.choice b{display:block;font-size:15px;margin-bottom:5px}.choice small{color:#7c8795;font-size:12px}.choice.selected{border:2px solid #b67c3c;background:#fff8ed;padding:16px 11px}.choice .emoji{font-size:23px;display:block;margin-bottom:10px}.range-wrap{display:flex;align-items:center;gap:18px;margin-top:18px}.range-wrap input{flex:1;accent-color:#b67c3c}.count{background:#fff;border:1px solid #d9dce0;border-radius:12px;min-width:54px;text-align:center;padding:11px;font-weight:800}.hint{color:#778291;font-size:12px;line-height:1.5;margin-top:10px}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}.btn{border:0;border-radius:12px;padding:14px 22px;font-weight:800}.btn.primary{background:#17283e;color:#fff;flex:1}.btn.primary:hover{background:#263e59}.btn.ghost{background:transparent;color:#5e6978}.btn:disabled{opacity:.4;cursor:not-allowed}.summary{background:#fff;border:1px solid #e1e2e3;border-radius:16px;padding:18px;line-height:1.8;color:#344154}.summary strong{color:#172235}.footer{text-align:center;color:#8995a5;font-size:12px;margin-top:26px}
+@media(max-width:800px){.shell{padding-top:20px}.nav{margin-bottom:38px}.hero{grid-template-columns:1fr;gap:26px}.hero h1{font-size:clamp(44px,12vw,64px)}.visual{min-height:270px}.visual:before{width:230px;height:230px}.panel{grid-template-columns:1fr;margin-top:36px;gap:12px}.panel-side h2{font-size:26px}.panel-side p{margin-bottom:8px}.steps{margin-top:18px}}@media(max-width:480px){.choices{grid-template-columns:1fr}.choice{display:flex;align-items:center;gap:12px}.choice .emoji{margin:0}.two{grid-template-columns:1fr}.shell{padding-left:18px;padding-right:18px}.nav-note{font-size:10px}.panel{border-radius:20px;padding:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="nav"><div class="brand">roam<span>ly.</span></div><div class="nav-note">Go beyond your circle</div></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">Less planning. More living.</div><h1>Good trips start with <em>good company.</em></h1><p class="intro">Go solo, bring your favourite people, or meet a few new ones along the way. Start by telling us what kind of group you have in mind.</p></div>
+<div class="visual"><div class="visual-caption"><strong>Your next story is out there.</strong><small>Choose your people. We'll take it from here.</small></div></div>
+</section>
+<section class="panel" id="start">
+<aside class="panel-side"><div class="eyebrow">Start your journey</div><h2>First, a little about your plan.</h2><p>These details help us shape a group that feels right. You can change your choices before confirming.</p><div class="steps"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span></div></aside>
+<div class="form-area">
+<div class="progress"><span id="step-title">01 / Your details</span><span id="step-count">Step 1 of 3</span></div>
+<form id="trip-form">
+<section class="screen active" data-step="0">
+<div class="two"><div><label class="field-label" for="name">Your name</label><input class="input" id="name" name="name" placeholder="Enter your name" maxlength="50" required></div><div><label class="field-label" for="age">Your age</label><input class="input" id="age" name="age" type="number" min="18" max="100" placeholder="18+" required></div></div>
+<p class="hint">For the first version, this experience is intended for adults aged 18 and above.</p>
+</section>
+<section class="screen" data-step="1">
+<label class="field-label">Who are you planning to go with?</label><div class="choices">
+<button class="choice" type="button" data-group="Solo"><span class="emoji">🧍</span><span><b>Solo</b><small>Just me</small></span></button>
+<button class="choice" type="button" data-group="Couple"><span class="emoji">🫶</span><span><b>Couple</b><small>Two of us</small></span></button>
+<button class="choice" type="button" data-group="Friends"><span class="emoji">👥</span><span><b>Friends</b><small>My own group</small></span></button>
+</div><p class="hint">This is your starting group, before adding new people.</p>
+</section>
+<section class="screen" data-step="2">
+<label class="field-label" for="strangers">How many new people would you like to meet?</label><div class="range-wrap"><input id="strangers" type="range" min="0" max="10" value="2"><output class="count" id="count">2</output></div><p class="hint">Choose how many additional people you would be comfortable joining your plan. You can select zero too.</p>
+<div class="field-label">Your plan</div><div class="summary" id="summary">Complete the previous steps to see your plan.</div>
+</section>
+<div class="actions"><button type="button" class="btn ghost" id="back" disabled>Back</button><button type="button" class="btn primary" id="next">Continue →</button></div>
+</form>
+</div>
+</section>
+</main>
+<div class="footer">roamly · Your journey starts here</div>
+</div>
+<script>
+const screens=[...document.querySelectorAll('.screen')],dots=[...document.querySelectorAll('.step-dot')];
+const title=document.getElementById('step-title'),countLabel=document.getElementById('step-count'),back=document.getElementById('back'),next=document.getElementById('next');
+let step=0,group='';
+const titles=['01 / Your details','02 / Your group','03 / Meet new people'];
+function show(){screens.forEach((s,i)=>s.classList.toggle('active',i===step));dots.forEach((d,i)=>d.classList.toggle('active',i<=step));title.textContent=titles[step];countLabel.textContent='Step '+(step+1)+' of 3';back.disabled=step===0;next.textContent=step===2?'Confirm my plan':'Continue →';if(step===2)updateSummary();}
+function valid(){if(step===0){const name=document.getElementById('name'),age=document.getElementById('age');if(!name.value.trim()){name.focus();return false}if(!age.value||Number(age.value)<18||Number(age.value)>100){age.focus();alert('Please enter an age between 18 and 100.');return false}}if(step===1&&!group){alert('Please choose Solo, Couple, or Friends.');return false}return true}
+document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{group=b.dataset.group;document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('selected',x===b))}));
+const slider=document.getElementById('strangers'),out=document.getElementById('count');slider.addEventListener('input',()=>out.textContent=slider.value);
+function updateSummary(){const n=document.getElementById('name').value.trim(),a=document.getElementById('age').value;const how=slider.value;document.getElementById('summary').innerHTML='<strong>'+escapeHtml(n)+'</strong>, age '+a+'<br>Going: <strong>'+group+'</strong><br>New people to join: <strong>'+how+'</strong>';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+back.addEventListener('click',()=>{if(step>0){step--;show()}});
+next.addEventListener('click',()=>{if(!valid())return;if(step<2){step++;show()}else{updateSummary();alert('Your plan is ready. Trip matching and booking will be added in the next stage.');}});
+show();
+</script>
+</body></html>
