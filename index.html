@@ -22,9 +22,9 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 <div class="visual"><div class="visual-caption"><strong>Your next story is out there.</strong><small>Choose your people. We'll take it from here.</small></div></div>
 </section>
 <section class="panel" id="start">
-<aside class="panel-side"><div class="eyebrow">Start your journey</div><h2>First, a little about your plan.</h2><p>These details help us shape a group that feels right. You can change your choices before confirming.</p><div class="steps"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span></div></aside>
+<aside class="panel-side"><div class="eyebrow">Start your journey</div><h2>First, a little about your plan.</h2><p>These details help us shape a group that feels right. You can change your choices before confirming.</p><div class="steps"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span></div></aside>
 <div class="form-area">
-<div class="progress"><span id="step-title">01 / Your details</span><span id="step-count">Step 1 of 3</span></div>
+<div class="progress"><span id="step-title">01 / Your details</span><span id="step-count">Step 1 of 5</span></div>
 <form id="trip-form">
 <section class="screen active" data-step="0">
 <div class="two"><div><label class="field-label" for="name">Your name</label><input class="input" id="name" name="name" placeholder="Enter your name" maxlength="50" required></div><div><label class="field-label" for="age">Your age</label><input class="input" id="age" name="age" type="number" min="18" max="100" placeholder="18+" required></div></div>
@@ -62,6 +62,29 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 </div>
 <p class="hint">Be honest. This helps us find people whose company feels comfortable—not just people who like the same things.</p>
 </section>
+<section class="screen" data-step="4">
+<label class="field-label">Are there any travel-related problems or conditions we should consider?</label>
+<p class="hint">Select anything that could affect your comfort or destination suitability. This is optional. Your destination will remain a secret.</p>
+<div class="choices" style="grid-template-columns:repeat(2,1fr)">
+<button class="choice" type="button" data-concern="Motion sickness"><span class="emoji">🚗</span><span><b>Motion sickness</b><small>Car, bus, train or boat journeys</small></span></button>
+<button class="choice" type="button" data-concern="High-altitude sensitivity"><span class="emoji">🏔️</span><span><b>High-altitude sensitivity</b><small>Difficulty with high-altitude places</small></span></button>
+<button class="choice" type="button" data-concern="Extreme heat"><span class="emoji">🌡️</span><span><b>Extreme heat</b><small>Very hot weather or strong sun</small></span></button>
+<button class="choice" type="button" data-concern="Extreme cold"><span class="emoji">❄️</span><span><b>Extreme cold</b><small>Very cold weather or snowfall</small></span></button>
+<button class="choice" type="button" data-concern="Breathing or air-quality concerns"><span class="emoji">🌫️</span><span><b>Breathing / air quality</b><small>Asthma, pollution, dust or smoke</small></span></button>
+<button class="choice" type="button" data-concern="Food or water restrictions"><span class="emoji">🥗</span><span><b>Food / water restrictions</b><small>Allergies, dietary needs or water sensitivity</small></span></button>
+<button class="choice" type="button" data-concern="Insect or pollen allergies"><span class="emoji">🦟</span><span><b>Insect / pollen allergies</b><small>Reactions to bites, stings or pollen</small></span></button>
+<button class="choice" type="button" data-concern="Mobility or walking limitations"><span class="emoji">🦯</span><span><b>Mobility / walking limits</b><small>Stairs, steep paths or long walks</small></span></button>
+<button class="choice" type="button" data-concern="Need access to medical facilities"><span class="emoji">🏥</span><span><b>Medical access nearby</b><small>Need hospitals, pharmacies or regular care</small></span></button>
+<button class="choice" type="button" data-concern="Long-journey discomfort"><span class="emoji">🚌</span><span><b>Long-journey discomfort</b><small>Need breaks or shorter travel times</small></span></button>
+<button class="choice" type="button" data-concern="No specific concerns"><span class="emoji">👌</span><span><b>No specific concerns</b><small>Nothing to flag right now</small></span></button>
+<button class="choice" type="button" data-concern="Other"><span class="emoji">➕</span><span><b>Others</b><small>Add a detail of your own</small></span></button>
+</div>
+<div id="other-concern-wrap" style="display:none">
+<label class="field-label" for="other-concern">Tell us what else we should consider</label>
+<textarea class="input" id="other-concern" rows="3" maxlength="300" placeholder="Type your travel-related concern..."></textarea>
+</div>
+<p class="hint">Only share what you are comfortable sharing. This selector is not a medical assessment.</p>
+</section>
 <div class="actions"><button type="button" class="btn ghost" id="back" disabled>Back</button><button type="button" class="btn primary" id="next">Continue →</button></div>
 </form>
 </div>
@@ -72,17 +95,18 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 <script>
 const screens=[...document.querySelectorAll('.screen')],dots=[...document.querySelectorAll('.step-dot')];
 const title=document.getElementById('step-title'),countLabel=document.getElementById('step-count'),back=document.getElementById('back'),next=document.getElementById('next');
-let step=0,group='',energy=''; const traits=new Set();
-const titles=['01 / Your details','02 / Your group','03 / Meet new people','04 / Your ideal company'];
+let step=0,group='',energy=''; const traits=new Set(), concerns=new Set();
+const titles=['01 / Your details','02 / Your group','03 / Meet new people','04 / Your ideal company','05 / Travel considerations'];
 function show(){screens.forEach((s,i)=>s.classList.toggle('active',i===step));dots.forEach((d,i)=>d.classList.toggle('active',i<=step));title.textContent=titles[step];countLabel.textContent='Step '+(step+1)+' of 4';back.disabled=step===0;next.textContent=step===3?'Finish':'Continue →';if(step===2)updateSummary();}
-function valid(){if(step===0){const name=document.getElementById('name'),age=document.getElementById('age');if(!name.value.trim()){name.focus();return false}if(!age.value||Number(age.value)<18||Number(age.value)>100){age.focus();alert('Please enter an age between 18 and 100.');return false}}if(step===1&&!group){alert('Please choose Solo, Couple, or Friends.');return false}if(step===3&&(!traits.size||!energy)){alert('Choose at least one quality and a group energy.');return false}return true}
+function valid(){if(step===0){const name=document.getElementById('name'),age=document.getElementById('age');if(!name.value.trim()){name.focus();return false}if(!age.value||Number(age.value)<18||Number(age.value)>100){age.focus();alert('Please enter an age between 18 and 100.');return false}}if(step===1&&!group){alert('Please choose Solo, Couple, or Friends.');return false}if(step===3&&(!traits.size||!energy)){alert('Choose at least one quality and a group energy.');return false}if(step===4&&concerns.has('Other')&&!document.getElementById('other-concern').value.trim()){document.getElementById('other-concern').focus();alert('Please add a short detail for Other, or deselect it.');return false}return true}
 document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{group=b.dataset.group;document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('selected',x===b))}));
 document.querySelectorAll('[data-trait]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.trait;if(traits.has(t)){traits.delete(t);b.classList.remove('selected')}else{traits.add(t);b.classList.add('selected')}}));document.querySelectorAll('[data-energy]').forEach(b=>b.addEventListener('click',()=>{energy=b.dataset.energy;document.querySelectorAll('[data-energy]').forEach(x=>x.classList.toggle('selected',x===b))}));
 const slider=document.getElementById('strangers'),out=document.getElementById('count');slider.addEventListener('input',()=>out.textContent=slider.value);
-function updateSummary(){const n=document.getElementById('name').value.trim(),a=document.getElementById('age').value;const how=slider.value;document.getElementById('summary').innerHTML='<strong>'+escapeHtml(n)+'</strong>, age '+a+'<br>Going: <strong>'+group+'</strong><br>New people to join: <strong>'+how+'</strong><br>Ideal company: <strong>'+[...traits].map(escapeHtml).join(', ')+'</strong><br>Group energy: <strong>'+escapeHtml(energy)+'</strong>';}
+function updateSummary(){const n=document.getElementById('name').value.trim(),a=document.getElementById('age').value;const how=slider.value;const selected=[...concerns].filter(x=>x!=='Other');if(concerns.has('Other'))selected.push('Other: '+document.getElementById('other-concern').value.trim());document.getElementById('summary').innerHTML='<strong>'+escapeHtml(n)+'</strong>, age '+a+'<br>Going: <strong>'+group+'</strong><br>New people to join: <strong>'+how+'</strong><br>Ideal company: <strong>'+[...traits].map(escapeHtml).join(', ')+'</strong><br>Group energy: <strong>'+escapeHtml(energy)+'</strong><br>Travel considerations: <strong>'+(selected.length?selected.map(escapeHtml).join(', '):'Not specified')+'</strong>';}
+document.querySelectorAll('[data-concern]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.concern;if(v==='No specific concerns'){concerns.clear();document.querySelectorAll('[data-concern]').forEach(x=>x.classList.remove('selected'));concerns.add(v);b.classList.add('selected')}else{concerns.delete('No specific concerns');document.querySelector('[data-concern="No specific concerns"]').classList.remove('selected');if(concerns.has(v)){concerns.delete(v);b.classList.remove('selected')}else{concerns.add(v);b.classList.add('selected')}}document.getElementById('other-concern-wrap').style.display=concerns.has('Other')?'block':'none'}));
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 back.addEventListener('click',()=>{if(step>0){step--;show()}});
-next.addEventListener('click',()=>{if(!valid())return;if(step<2){step++;show()}else if(step===2){step++;show()}else{updateSummary();alert('Your preferences are saved in this demo. Matching will be added in a future stage.');}});
+next.addEventListener('click',()=>{if(!valid())return;if(step<4){step++;show()}else{updateSummary();alert('Your preferences are saved in this demo. Matching will be added in a future stage.');}});
 show();
 </script>
 </body></html>
