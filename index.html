@@ -38,7 +38,14 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 </div><p class="hint">This is your starting group, before adding new people.</p>
 </section>
 <section class="screen" data-step="2">
-<label class="field-label" for="strangers">How many new people would you like to meet?</label><div class="range-wrap"><input id="strangers" type="range" min="0" max="10" value="2"><output class="count" id="count">2</output></div><p class="hint">Choose how many additional people you would be comfortable joining your plan. You can select zero too.</p>
+<label class="field-label">How many new people would you like to meet?</label>
+<p class="hint">Choose a comfortable group size. These ranges refer to additional people joining your existing group.</p>
+<div class="choices">
+<button class="choice" type="button" data-people="0"><span class="emoji">🧍</span><span><b>0</b><small>No new people</small></span></button>
+<button class="choice selected" type="button" data-people="1–3"><span class="emoji">👥</span><span><b>1–3 people</b><small>Small group</small></span></button>
+<button class="choice" type="button" data-people="4–6"><span class="emoji">🧑‍🤝‍🧑</span><span><b>4–6 people</b><small>Medium group</small></span></button>
+<button class="choice" type="button" data-people="7–10"><span class="emoji">🎉</span><span><b>7–10 people</b><small>Larger group</small></span></button>
+</div>
 <div class="field-label">Your plan</div><div class="summary" id="summary">Complete the previous steps to see your plan.</div>
 </section>
 <section class="screen" data-step="3">
@@ -95,14 +102,14 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 <script>
 const screens=[...document.querySelectorAll('.screen')],dots=[...document.querySelectorAll('.step-dot')];
 const title=document.getElementById('step-title'),countLabel=document.getElementById('step-count'),back=document.getElementById('back'),next=document.getElementById('next');
-let step=0,group='',energy=''; const traits=new Set(), concerns=new Set();
+let step=0,group='',energy='',peopleRange='1–3'; const traits=new Set(), concerns=new Set();
 const titles=['01 / Your details','02 / Your group','03 / Meet new people','04 / Your ideal company','05 / Travel considerations'];
 function show(){screens.forEach((s,i)=>s.classList.toggle('active',i===step));dots.forEach((d,i)=>d.classList.toggle('active',i<=step));title.textContent=titles[step];countLabel.textContent='Step '+(step+1)+' of 5';back.disabled=step===0;next.textContent=step===4?'Finish':'Continue →';if(step===2)updateSummary();}
 function valid(){if(step===0){const name=document.getElementById('name'),age=document.getElementById('age');if(!name.value.trim()){name.focus();return false}if(!age.value||Number(age.value)<18||Number(age.value)>100){age.focus();alert('Please enter an age between 18 and 100.');return false}}if(step===1&&!group){alert('Please choose Solo, Couple, or Friends.');return false}if(step===3&&(!traits.size||!energy)){alert('Choose at least one quality and a group energy.');return false}if(step===4&&concerns.has('Other')&&!document.getElementById('other-concern').value.trim()){document.getElementById('other-concern').focus();alert('Please add a short detail for Other, or deselect it.');return false}return true}
 document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{group=b.dataset.group;document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('selected',x===b))}));
 document.querySelectorAll('[data-trait]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.trait;if(traits.has(t)){traits.delete(t);b.classList.remove('selected')}else{traits.add(t);b.classList.add('selected')}}));document.querySelectorAll('[data-energy]').forEach(b=>b.addEventListener('click',()=>{energy=b.dataset.energy;document.querySelectorAll('[data-energy]').forEach(x=>x.classList.toggle('selected',x===b))}));
-const slider=document.getElementById('strangers'),out=document.getElementById('count');slider.addEventListener('input',()=>out.textContent=slider.value);
-function updateSummary(){const n=document.getElementById('name').value.trim(),a=document.getElementById('age').value;const how=slider.value;const selected=[...concerns].filter(x=>x!=='Other');if(concerns.has('Other'))selected.push('Other: '+document.getElementById('other-concern').value.trim());document.getElementById('summary').innerHTML='<strong>'+escapeHtml(n)+'</strong>, age '+a+'<br>Going: <strong>'+group+'</strong><br>New people to join: <strong>'+how+'</strong><br>Ideal company: <strong>'+[...traits].map(escapeHtml).join(', ')+'</strong><br>Group energy: <strong>'+escapeHtml(energy)+'</strong><br>Travel considerations: <strong>'+(selected.length?selected.map(escapeHtml).join(', '):'Not specified')+'</strong>';}
+document.querySelectorAll('[data-people]').forEach(b=>b.addEventListener('click',()=>{peopleRange=b.dataset.people;document.querySelectorAll('[data-people]').forEach(x=>x.classList.toggle('selected',x===b));updateSummary()}));
+function updateSummary(){const n=document.getElementById('name').value.trim(),a=document.getElementById('age').value;const how=peopleRange==='0'?'0 (no new people)':peopleRange+' additional people';const selected=[...concerns].filter(x=>x!=='Other');if(concerns.has('Other'))selected.push('Other: '+document.getElementById('other-concern').value.trim());document.getElementById('summary').innerHTML='<strong>'+escapeHtml(n)+'</strong>, age '+a+'<br>Going: <strong>'+group+'</strong><br>New people to join: <strong>'+how+'</strong><br>Ideal company: <strong>'+[...traits].map(escapeHtml).join(', ')+'</strong><br>Group energy: <strong>'+escapeHtml(energy)+'</strong><br>Travel considerations: <strong>'+(selected.length?selected.map(escapeHtml).join(', '):'Not specified')+'</strong>';}
 document.querySelectorAll('[data-concern]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.concern;if(v==='No specific concerns'){concerns.clear();document.querySelectorAll('[data-concern]').forEach(x=>x.classList.remove('selected'));concerns.add(v);b.classList.add('selected')}else{concerns.delete('No specific concerns');document.querySelector('[data-concern="No specific concerns"]').classList.remove('selected');if(concerns.has(v)){concerns.delete(v);b.classList.remove('selected')}else{concerns.add(v);b.classList.add('selected')}}document.getElementById('other-concern-wrap').style.display=concerns.has('Other')?'block':'none'}));
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 back.addEventListener('click',()=>{if(step>0){step--;show()}});
