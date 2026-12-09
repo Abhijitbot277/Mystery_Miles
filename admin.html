@@ -29,8 +29,9 @@
 <div class="side-bottom">Admin workspace<br>Roamly · Mystery Miles</div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">Control centre</div><h1 id="page-title">Overview</h1><div class="sub">Manage the traveller experience from one place.</div></div><div class="status">● Backend & admin security not connected</div></header>
-<div class="notice"><strong>Setup status:</strong> This is the admin interface preview. The current website is a static GitHub Pages site, so user records, trip data, login, and admin permissions are not connected yet. Do not treat this page as a secure admin system or enter real/private data here. A backend with server-enforced admin roles must be connected before launch.</div>
+<header class="top"><div><div class="eyebrow">Control centre</div><h1 id="page-title">Overview</h1><div class="sub">Manage the traveller experience from one place.</div></div><div class="status" id="auth-status">● Admin login required</div></header>
+<div class="notice"><strong>Admin access:</strong> Sign in with the email address added to the Supabase admin allowlist. Registration records are visible only to allowlisted, authenticated admins.</div>
+<div class="card" id="auth-card" style="margin-bottom:20px"><h2 style="margin-top:0">Admin sign-in</h2><p class="sub">Enter your allowlisted email. Supabase will send you a one-time sign-in link.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="admin-email" type="email" placeholder="Admin email" style="flex:1;min-width:220px;padding:12px;border-radius:10px;border:1px solid #526176;background:#101b2d;color:white"><button id="send-link" class="btn" style="background:#e9b86e;color:#101b2d;border:0;border-radius:10px;padding:12px 18px;font-weight:800">Send sign-in link</button><button id="sign-out" class="btn" style="display:none;background:#26384e;color:white;border:0;border-radius:10px;padding:12px 18px">Sign out</button></div><p id="auth-message" class="sub" aria-live="polite"></p></div>
 <section class="page active" id="overview">
 <div class="grid">
 <div class="card"><div class="metric-label">Registered users</div><div class="metric">—</div><div class="metric-note">Waiting for database connection</div></div>
@@ -44,7 +45,7 @@
 <div class="card"><div class="section-head" style="margin:0"><h2>Quick actions</h2></div><div class="quick"><button disabled>Create a trip · Backend required</button><button disabled>Review new users · Backend required</button><button disabled>Review reports · Backend required</button></div></div>
 </div>
 </section>
-<section class="page" id="users"><div class="card"><h2>Users</h2><div class="empty"><div><b>User management will appear here</b>Search, review, verify or suspend accounts after secure database access is connected.</div></div></div></section>
+<section class="page" id="users"><div class="card"><div class="section-head" style="margin-top:0"><h2>Registrations</h2><button id="refresh-users" class="pill" style="border:0;cursor:pointer">Refresh</button></div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left;font-size:13px"><thead><tr style="color:#aeb9c7"><th style="padding:12px">Name</th><th>Age</th><th>Starting group</th><th>New people</th><th>Group energy</th><th>Registered</th></tr></thead><tbody id="registration-rows"><tr><td colspan="6" class="sub" style="padding:18px">Sign in to load registrations.</td></tr></tbody></table></div></div></section>
 <section class="page" id="trips"><div class="card"><h2>Trips</h2><div class="empty"><div><b>Trip management will appear here</b>Create and manage trips, dates, capacity and trip status after backend setup.</div></div></div></section>
 <section class="page" id="groups"><div class="card"><h2>Groups</h2><div class="empty"><div><b>Group management will appear here</b>Review group composition and participant status after backend setup.</div></div></div></section>
 <section class="page" id="matching"><div class="card"><h2>Matching</h2><div class="empty"><div><b>Matching controls will appear here</b>Review suggested matches and approve group assignments after matching logic is implemented.</div></div></div></section>
@@ -56,6 +57,19 @@
 <script>
 const buttons=[...document.querySelectorAll('[data-page]')],pages=[...document.querySelectorAll('.page')],heading=document.getElementById('page-title');
 buttons.forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.page;buttons.forEach(b=>b.classList.toggle('active',b===button));pages.forEach(p=>p.classList.toggle('active',p.id===id));heading.textContent=button.textContent.replace(/[▦♙⌖♧⇄⚑⚙]/g,'').trim();}));
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase=createClient('https://uykvqbjvqstfgxxvbuis.supabase.co','sb_publishable_AjHDnfMebuy7kBm_vMVDpQ_pY5kF1St');
+const emailInput=document.getElementById('admin-email'),sendButton=document.getElementById('send-link'),signOutButton=document.getElementById('sign-out'),message=document.getElementById('auth-message'),status=document.getElementById('auth-status'),rows=document.getElementById('registration-rows');
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadRows(){rows.innerHTML='<tr><td colspan="6" style="padding:18px">Loading…</td></tr>';const {data,error}=await supabase.from('registrations').select('name,age,starting_group,people_range,group_energy,created_at').order('created_at',{ascending:false});if(error){rows.innerHTML='<tr><td colspan="6" style="padding:18px">Could not load records. Check that this email is in the admin allowlist and the SQL setup is complete.</td></tr>';console.error(error);return}if(!data.length){rows.innerHTML='<tr><td colspan="6" style="padding:18px">No registrations yet.</td></tr>';return}rows.innerHTML=data.map(r=>'<tr style="border-top:1px solid rgba(255,255,255,.1)"><td style="padding:12px">'+esc(r.name)+'</td><td>'+esc(r.age)+'</td><td>'+esc(r.starting_group)+'</td><td>'+esc(r.people_range)+'</td><td>'+esc(r.group_energy)+'</td><td>'+new Date(r.created_at).toLocaleString()+'</td></tr>').join('');}
+async function updateAuth(session){const signedIn=!!session;status.textContent=signedIn?'● Signed in':'● Admin login required';signOutButton.style.display=signedIn?'inline-block':'none';sendButton.style.display=signedIn?'none':'inline-block';emailInput.style.display=signedIn?'none':'inline-block';if(signedIn){message.textContent='Signed in. Loading registrations…';await loadRows();}else{message.textContent='';rows.innerHTML='<tr><td colspan="6" style="padding:18px">Sign in to load registrations.</td></tr>';}}
+sendButton.addEventListener('click',async()=>{const email=emailInput.value.trim();if(!email){message.textContent='Enter your admin email first.';return}sendButton.disabled=true;message.textContent='Sending sign-in link…';const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});message.textContent=error?error.message:'Check your email and open the sign-in link on this device.';sendButton.disabled=false;});
+signOutButton.addEventListener('click',async()=>{await supabase.auth.signOut();});
+document.getElementById('refresh-users').addEventListener('click',loadRows);
+supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>updateAuth(session),0);});
+const {data:{session}}=await supabase.auth.getSession();await updateAuth(session);
 </script>
 </body>
 </html>
