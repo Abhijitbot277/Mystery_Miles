@@ -61,10 +61,25 @@
 <section class="section"><div class="kicker">06 · Review</div><h2>Review your choices</h2><div class="summary" id="summary">Your selections will appear here.</div><div style="margin-top:18px;padding:14px;background:#fff;border:1px solid #d9dce0;border-radius:12px"><label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5"><input id="consent" type="checkbox" style="margin-top:3px;accent-color:#b67c3c"><span>I agree to save my name, age and group preferences so Roamly can manage my registration. Travel-related comfort and health selections will not be stored in this first version.</span></label></div></section>
 <div class="actions"><a class="btn ghost" href="index.html#start">← Back to primary details</a><button class="btn primary" type="submit" id="submit">Submit interest →</button></div>
 </form></div></main><div class="footer">roamly · Find your people. Go somewhere.<br>Early community registration only · No trip is confirmed by submitting this form.</div></div>
+<script>
+(function(){
+  const toggle=document.getElementById('customise-toggle');
+  const content=document.getElementById('customise-content');
+  const action=document.getElementById('customise-action');
+  if(!toggle||!content||!action)return;
+  toggle.addEventListener('click',function(){
+    const open=toggle.getAttribute('aria-expanded')!=='true';
+    toggle.setAttribute('aria-expanded',String(open));
+    content.hidden=!open;
+    action.innerHTML=open?'CLOSE <b>−</b>':'CUSTOMISE <b>＋</b>';
+    if(open)toggle.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://uykvqbjvqstfgxxvbuis.supabase.co','sb_publishable_AjHDnfMebuy7kBm_vMVDpQ_pY5kF1St');
-const tripMoods=new Set();const moodCopy={'Adventure':'chasing thrilling experiences','Nature':'finding quiet places and green landscapes','Food trails':'discovering local flavours and hidden cafés','Culture':'exploring stories, art and local traditions','Slow escapes':'taking the scenic route and slowing down'};document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{const mood=b.dataset.mood;tripMoods.has(mood)?tripMoods.delete(mood):tripMoods.add(mood);b.classList.toggle('selected',tripMoods.has(mood));const result=document.getElementById('mood-result');result.innerHTML=tripMoods.size?'<strong>Your trip mood:</strong> '+[...tripMoods].map(x=>moodCopy[x]).join(' · ')+'.':'<strong>Your trip mood:</strong> Choose one or more moods to create your travel mix.';}));\nconst customiseToggle=document.getElementById('customise-toggle');const customiseContent=document.getElementById('customise-content');customiseToggle.addEventListener('click',()=>{const open=customiseToggle.getAttribute('aria-expanded')!=='true';customiseToggle.setAttribute('aria-expanded',String(open));customiseContent.hidden=!open;document.getElementById('customise-action').innerHTML=open?'CLOSE <b>−</b>':'CUSTOMISE <b>＋</b>';if(open){customiseToggle.scrollIntoView({behavior:'smooth',block:'start'});}});\nconst primary=JSON.parse(sessionStorage.getItem('roamly_primary')||'null');
+const tripMoods=new Set();const moodCopy={'Adventure':'chasing thrilling experiences','Nature':'finding quiet places and green landscapes','Food trails':'discovering local flavours and hidden cafés','Culture':'exploring stories, art and local traditions','Slow escapes':'taking the scenic route and slowing down'};document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{const mood=b.dataset.mood;tripMoods.has(mood)?tripMoods.delete(mood):tripMoods.add(mood);b.classList.toggle('selected',tripMoods.has(mood));const result=document.getElementById('mood-result');result.innerHTML=tripMoods.size?'<strong>Your trip mood:</strong> '+[...tripMoods].map(x=>moodCopy[x]).join(' · ')+'.':'<strong>Your trip mood:</strong> Choose one or more moods to create your travel mix.';}));\n\nconst primary=JSON.parse(sessionStorage.getItem('roamly_primary')||'null');
 if(!primary||!primary.name||!primary.age){location.replace('index.html#start');}
 let group='',preferredGroup='',peopleRange='1–3',energy='';const traits=new Set(),concerns=new Set();
 const form=document.getElementById('preferences-form'),summary=document.getElementById('summary');
