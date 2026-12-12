@@ -16,6 +16,21 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 @media(max-width:800px){.info-section{margin:48px 0}.how-grid,.value-grid,.destination-grid{grid-template-columns:repeat(2,1fr)}.split-section{grid-template-columns:1fr}.early-cta{margin-top:48px}}
 @media(max-width:480px){.how-grid,.value-grid,.destination-grid,.faq-grid{grid-template-columns:1fr}.info-card{padding:18px}.early-cta{padding:24px}}
 
+
+/* Interactive Roamly experience */
+.playground{margin:72px 0;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:26px;background:radial-gradient(circle at 90% 5%,#3a5062 0,transparent 34%),linear-gradient(135deg,#1b3047,#142337 70%);overflow:hidden}
+.playground-head{display:flex;justify-content:space-between;align-items:end;gap:24px}.playground-head .section-heading{margin-bottom:8px}.playground-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.play-card{padding:24px;border:1px solid #ffffff20;border-radius:20px;background:#ffffff09;backdrop-filter:blur(10px);min-width:0}
+.play-card h3{font-size:21px;margin:8px 0}.play-card p{font-size:13px;color:#b7c2ce;line-height:1.65}
+.mood-picks{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.mood-pick{border:1px solid #ffffff35;border-radius:30px;background:#ffffff08;color:#e9edf1;padding:10px 13px;font-size:12px;font-weight:700;transition:.2s}.mood-pick:hover,.mood-pick.active{background:#e9b86e;color:#172235;border-color:#e9b86e;transform:translateY(-2px)}
+.mood-output{min-height:55px;padding:14px;border-radius:13px;background:#0d1b2b;color:#e4eaf0;font-size:13px;line-height:1.6}.mood-output b{color:var(--gold)}
+.roulette-stage{display:flex;align-items:center;gap:18px;margin:18px 0}.roulette-orb{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:grid;place-items:center;font-size:37px;background:radial-gradient(circle at 35% 28%,#f5d69f,#b77b43 42%,#344b60 75%);box-shadow:0 0 0 8px #ffffff0b,0 12px 35px #0005;transition:transform .6s}.roulette-orb.spin{transform:rotate(720deg) scale(1.08)}
+.roulette-result{font-size:14px;font-weight:750}.roulette-result small{display:block;color:#b7c2ce;font-weight:400;margin-top:5px;line-height:1.5}
+.gold-btn{border:0;border-radius:12px;background:var(--gold);color:#172235;padding:12px 16px;font-size:12px;font-weight:850}.gold-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.bucket-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.bucket-chip{border:1px solid #ffffff26;border-radius:30px;padding:7px 11px;color:#e9edf1;font-size:11px}.bucket-empty{color:#aab4c2;font-size:12px}
+.feature-roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:24px}.roadmap-card{padding:19px;border-radius:17px;background:var(--navy2);border:1px solid var(--line)}.roadmap-card .status{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:850}.roadmap-card h3{font-size:16px;margin:11px 0 7px}.roadmap-card p{font-size:12px;color:#aeb9c7;line-height:1.6;margin:0}
+@media(max-width:800px){.playground-head{display:block}.feature-roadmap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.playground-grid{grid-template-columns:1fr}.feature-roadmap{grid-template-columns:1fr}.roulette-stage{align-items:flex-start}.roulette-orb{width:76px;height:76px;flex-basis:76px}}
 </style>
 </head>
 <body>
@@ -45,7 +60,28 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 <article class="destination-card"><h3>Goa</h3><p>Coastal days · Food · Easygoing breaks</p></article>
 <article class="destination-card"><h3>Manali</h3><p>Mountain air · Scenic escapes · Exploration</p></article>
 </div></section>
-<section class="info-section split-section">
+
+<section class="playground" id="roamly-playground">
+<div class="playground-head"><div><div class="section-kicker">Try a little something</div><h2 class="section-heading">Your next adventure starts here.</h2><p class="section-copy">Play with your travel mood, discover a destination and start a personal bucket list.</p></div><div class="section-kicker">ROAMLY PLAYGROUND ✦</div></div>
+<div class="playground-grid">
+<article class="play-card"><div class="section-kicker">01 · Your travel mood</div><h3>What are you in the mood for?</h3><p>Choose as many as you like. We'll build a little travel mood from your picks.</p>
+<div class="mood-picks" id="home-moods"><button class="mood-pick" type="button" data-home-mood="Adventure">⚡ Adventure</button><button class="mood-pick" type="button" data-home-mood="Nature">🌿 Nature</button><button class="mood-pick" type="button" data-home-mood="Beaches">🌊 Beaches</button><button class="mood-pick" type="button" data-home-mood="Food">🍜 Food</button><button class="mood-pick" type="button" data-home-mood="Culture">🏛️ Culture</button><button class="mood-pick" type="button" data-home-mood="Slow travel">🌅 Slow travel</button></div>
+<div class="mood-output" id="home-mood-output" aria-live="polite"><b>Your moodboard:</b> Select a few moods to shape your next escape.</div></article>
+<article class="play-card"><div class="section-kicker">02 · Destination roulette</div><h3>Let curiosity choose.</h3><p>Not sure where to go? Give the destination roulette a spin.</p>
+<div class="roulette-stage"><div class="roulette-orb" id="roulette-orb">🌍</div><div class="roulette-result" id="roulette-result" aria-live="polite">Your next story is waiting.<small>Tap below to reveal a destination idea.</small></div></div><button class="gold-btn" id="spin-destination" type="button">Spin for a destination ↗</button>
+</article>
+</div>
+<div class="play-card" style="margin-top:16px"><div class="section-kicker">03 · Your personal list</div><h3>Keep your someday places close.</h3><p>Save destinations from the roulette to your browser's local bucket list. This list stays on this device.</p><div class="bucket-list" id="bucket-list"><span class="bucket-empty">Your bucket list is waiting for its first destination.</span></div></div>
+</section>
+<section class="info-section">
+<div class="section-kicker">The bigger Roamly picture</div><h2 class="section-heading">More than finding a travel group.</h2><p class="section-copy">These are the experiences Roamly is working towards. Some are ideas for the next stages—not live services yet.</p>
+<div class="feature-roadmap">
+<article class="roadmap-card"><span class="status">Profile preview</span><h3>Travel DNA</h3><p>A snapshot of your personality, pace and the kind of travel company you enjoy.</p></article>
+<article class="roadmap-card"><span class="status">Planned · After matching</span><h3>Group Chemistry</h3><p>A useful view of shared interests and differences once a real group has been formed.</p></article>
+<article class="roadmap-card"><span class="status">Planned · Private groups</span><h3>TripSpace</h3><p>A private chat and planning space available only to confirmed trip members.</p></article>
+<article class="roadmap-card"><span class="status">Planned · After the trip</span><h3>Memory Lane</h3><p>A shared place for confirmed group members to keep trip photos and moments.</p></article>
+</div></section>
+\n<section class="info-section split-section">
 <div class="notice-card"><div class="section-kicker">Why start with compatibility?</div><h3>Good company is part of the journey.</h3><p>People can enjoy the same destination in very different ways. Roamly starts by learning about the group dynamic you would feel comfortable with.</p><ul><li>Choose your preferred group size.</li><li>Describe the qualities you value in travel companions.</li><li>Set the group energy that feels right to you.</li></ul></div>
 <div class="sample-match"><div class="section-kicker">Illustrative example</div><h3 style="font-size:25px;margin:12px 0 8px">Your travel vibe, at a glance.</h3><p class="section-copy" style="font-size:14px">A sample profile—not a real match or matching result.</p><div class="tag-row"><span class="tag">Small group</span><span class="tag">Open-minded people</span><span class="tag">Easygoing</span><span class="tag">Balanced energy</span><span class="tag">Curious explorers</span></div></div>
 </section>
@@ -82,4 +118,14 @@ form.addEventListener('submit',e=>{e.preventDefault();const name=document.getEle
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 window.supabase=createClient('https://uykvqbjvqstfgxxvbuis.supabase.co','sb_publishable_AjHDnfMebuy7kBm_vMVDpQ_pY5kF1St');
 </script>
-</body></html>
+<script>
+const homeMoodSet=new Set();
+const moodDescriptions={Adventure:'bold experiences and active days',Nature:'green escapes and open landscapes',Beaches:'coastal air and slow seaside days',Food:'local flavours and memorable food stops',Culture:'local stories, art and traditions','Slow travel':'unhurried days and scenic routes'};
+document.querySelectorAll('[data-home-mood]').forEach(button=>button.addEventListener('click',()=>{const mood=button.dataset.homeMood;homeMoodSet.has(mood)?homeMoodSet.delete(mood):homeMoodSet.add(mood);button.classList.toggle('active',homeMoodSet.has(mood));const output=document.getElementById('home-mood-output');output.innerHTML=homeMoodSet.size?'<b>Your moodboard:</b> You are looking for '+[...homeMoodSet].map(x=>moodDescriptions[x]).join(' + ')+'.':'<b>Your moodboard:</b> Select a few moods to shape your next escape.';}));
+const destinationIdeas=[{name:'Meghalaya',detail:'Waterfalls, living root bridges and lush green trails.',emoji:'🌿'},{name:'Spiti Valley',detail:'High mountain landscapes and quiet open roads.',emoji:'🏔️'},{name:'Goa',detail:'Coastal sunsets, local food and laid-back days.',emoji:'🌊'},{name:'Jaipur',detail:'Colourful streets, forts and rich local culture.',emoji:'🏛️'},{name:'Coorg',detail:'Coffee estates, misty hills and forest air.',emoji:'☕'},{name:'Rishikesh',detail:'River views, outdoor adventure and calm mornings.',emoji:'🧘'},{name:'Pondicherry',detail:'Seaside promenades, cafés and French-colonial streets.',emoji:'🚲'}];
+let currentIdea=null;const savedPlaces=JSON.parse(localStorage.getItem('roamly_bucket_list')||'[]');
+function renderBucket(){const el=document.getElementById('bucket-list');el.innerHTML='';if(!savedPlaces.length){el.innerHTML='<span class="bucket-empty">Your bucket list is waiting for its first destination.</span>';return;}savedPlaces.forEach(place=>{const chip=document.createElement('span');chip.className='bucket-chip';chip.textContent='✦ '+place;el.appendChild(chip);});}
+document.getElementById('spin-destination').addEventListener('click',()=>{const orb=document.getElementById('roulette-orb'),result=document.getElementById('roulette-result'),button=document.getElementById('spin-destination');button.disabled=true;orb.classList.remove('spin');void orb.offsetWidth;orb.classList.add('spin');result.innerHTML='Finding your next idea…<small>Let the map surprise you.</small>';setTimeout(()=>{currentIdea=destinationIdeas[Math.floor(Math.random()*destinationIdeas.length)];result.innerHTML='<span style="color:var(--gold)">'+currentIdea.emoji+' '+currentIdea.name+'</span><small>'+currentIdea.detail+'</small>';orb.textContent=currentIdea.emoji;button.textContent=savedPlaces.includes(currentIdea.name)?'Already in your bucket list ✓':'Save this destination ☆';button.disabled=false;},650);});
+document.getElementById('spin-destination').addEventListener('click',()=>{if(currentIdea&&document.getElementById('spin-destination').textContent.startsWith('Save this')){if(!savedPlaces.includes(currentIdea.name)){savedPlaces.push(currentIdea.name);localStorage.setItem('roamly_bucket_list',JSON.stringify(savedPlaces));renderBucket();}document.getElementById('spin-destination').textContent='Saved to your bucket list ✓';}});
+renderBucket();
+</script>\n</body></html>
