@@ -16,7 +16,7 @@
 <header class="nav"><a class="brand" href="index.html" style="color:inherit;text-decoration:none">roam<span>ly.</span></a><div class="nav-note">Page 2 · Travel preferences</div></header>
 <main class="panel"><div class="top"><div><div class="eyebrow">Your journey, your choices</div><h1>Build your travel setup.</h1><p>Choose the group you want to travel with and the kind of company you enjoy. This is a separate page, and you can edit every selection before submitting.</p></div><div class="steps"><span class="dot active"></span><span class="dot active"></span></div></div>
 <div class="vibe-card" aria-live="polite"><div><div class="vibe-kicker">Your Roamly travel vibe</div><h3 id="vibe-title">Your travel story starts here</h3><p id="vibe-copy">Make a few choices below and watch your travel personality take shape. This is just a fun preview, not a matching result.</p></div><div class="vibe-icon" id="vibe-icon">🧭</div></div>
-<button class="customise-toggle" id="customise-toggle" type="button" aria-expanded="false" aria-controls="customise-content"><span class="customise-icon">✦</span><span class="customise-text"><strong>Trip Customisation</strong><small>Open to personalise all 6 parts of your travel profile</small></span><span class="customise-action" id="customise-action">CUSTOMISE <b>＋</b></span></button><div id="customise-content" hidden><section class="mood-lab" aria-label="Interactive trip mood picker"><div class="kicker">A little Roamly magic</div><h2>What should your next trip feel like?</h2><p>Pick the moods that sound like you. Your mini trip vibe updates instantly — just for fun, and nothing here is saved.</p><div class="mood-options"><button class="mood-option" type="button" data-mood="Adventure"><span>🏔️</span><b>Adventure</b></button><button class="mood-option" type="button" data-mood="Nature"><span>🌿</span><b>Nature</b></button><button class="mood-option" type="button" data-mood="Food trails"><span>🍜</span><b>Food trails</b></button><button class="mood-option" type="button" data-mood="Culture"><span>🏛️</span><b>Culture</b></button><button class="mood-option" type="button" data-mood="Slow escapes"><span>🌅</span><b>Slow escapes</b></button></div><div class="mood-result" id="mood-result" aria-live="polite"><strong>Your trip mood:</strong> Choose one or more moods to create your travel mix.</div></section>\n<div class="progress-wrap"><div class="progress-meta"><span>YOUR SETUP PROGRESS</span><span id="progress-text">0 of 4 essentials</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+<a class="customise-toggle" id="customise-link" href="customisation.html" style="text-decoration:none" aria-label="Open Trip Customisation"><span class="customise-icon">✦</span><span class="customise-text"><strong>Trip Customisation</strong><small>Open to personalise all 6 parts of your travel profile</small></span><span class="customise-action">CUSTOMISE <b>＋</b></span></a><div class="progress-wrap"><div class="progress-meta"><span>YOUR SETUP PROGRESS</span><span id="progress-text">0 of 4 essentials</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
 <form id="preferences-form">
 <section class="section"><div class="kicker">01 · Starting group</div><h2>Who are you planning to go with?</h2><p class="desc">Choose the setup you are starting with. You can switch your choice at any time.</p><div class="choices">
 <button class="choice" type="button" data-group="Solo"><span class="emoji">🧍</span><b>Solo</b><small>Just me</small></button>
@@ -61,21 +61,6 @@
 <section class="section"><div class="kicker">06 · Review</div><h2>Review your choices</h2><div class="summary" id="summary">Your selections will appear here.</div><div style="margin-top:18px;padding:14px;background:#fff;border:1px solid #d9dce0;border-radius:12px"><label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5"><input id="consent" type="checkbox" style="margin-top:3px;accent-color:#b67c3c"><span>I agree to save my name, age and group preferences so Roamly can manage my registration. Travel-related comfort and health selections will not be stored in this first version.</span></label></div></section>
 <div class="actions"><a class="btn ghost" href="index.html#start">← Back to primary details</a><button class="btn primary" type="submit" id="submit">Submit interest →</button></div>
 </form></div></main><div class="footer">roamly · Find your people. Go somewhere.<br>Early community registration only · No trip is confirmed by submitting this form.</div></div>
-<script>
-(function(){
-  const toggle=document.getElementById('customise-toggle');
-  const content=document.getElementById('customise-content');
-  const action=document.getElementById('customise-action');
-  if(!toggle||!content||!action)return;
-  toggle.addEventListener('click',function(){
-    const open=toggle.getAttribute('aria-expanded')!=='true';
-    toggle.setAttribute('aria-expanded',String(open));
-    content.hidden=!open;
-    action.innerHTML=open?'CLOSE <b>−</b>':'CUSTOMISE <b>＋</b>';
-    if(open)toggle.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-})();
-</script>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://uykvqbjvqstfgxxvbuis.supabase.co','sb_publishable_AjHDnfMebuy7kBm_vMVDpQ_pY5kF1St');
