@@ -108,12 +108,7 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:a
 
 <div class="footer">roamly · Find your people. Go somewhere.<nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="explore.html">Explore</a><a href="community.html">Community</a><a href="safety.html">Safety & trust</a><a href="faq.html">FAQ</a></nav>Early community registration only · No trip is confirmed by submitting this form.</div>
 </div>
-<script>
-const form=document.getElementById('primary-form');
-const previous=JSON.parse(sessionStorage.getItem('roamly_primary')||'null');
-if(previous){document.getElementById('name').value=previous.name||'';document.getElementById('age').value=previous.age||'';}
-form.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('name').value.trim(),age=Number(document.getElementById('age').value);if(!name||!Number.isInteger(age)||age<18||age>100){alert('Please enter your name and an age between 18 and 100.');return;}sessionStorage.setItem('roamly_primary',JSON.stringify({name,age}));location.href='preferences.html';});
-</script>
+
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 window.supabase=createClient('https://uykvqbjvqstfgxxvbuis.supabase.co','sb_publishable_AjHDnfMebuy7kBm_vMVDpQ_pY5kF1St');
