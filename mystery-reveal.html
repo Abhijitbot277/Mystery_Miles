@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>Mystery Miles — The Reveal</title>
+<meta name="description" content="Follow the clues. Feel the journey. Discover your mystery destination with Mystery Miles.">
+<style>
+:root{--ink:#080d18;--navy:#101b2d;--ice:#f1f5fa;--muted:#a8b5c7;--blue:#398fff;--orange:#f28a35;--line:#ffffff22}
+*{box-sizing:border-box}html{background:var(--ink);scroll-behavior:auto}body{margin:0;background:var(--ink);color:var(--ice);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}.fallback-bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 70%,#243c58 0%,#101b2d 42%,#080d18 82%);display:none}.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#080d18a8,transparent 55%,#080d185c),linear-gradient(0deg,#080d18a8,transparent 32%,#080d1866)}
+.site-head{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,5vw,72px);pointer-events:none}.brand,.menu-toggle{pointer-events:auto}.brand{font-size:18px;font-weight:850;letter-spacing:-.04em}.brand span{color:var(--orange)}.menu-toggle{border:1px solid var(--line);background:#0b1424b8;color:var(--ice);border-radius:12px;padding:9px 13px;font-size:20px;backdrop-filter:blur(12px);cursor:pointer}.drawer{position:absolute;right:clamp(18px,5vw,72px);top:72px;width:min(290px,calc(100vw - 36px));display:none;gap:4px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#101b2df2;backdrop-filter:blur(18px);box-shadow:0 18px 50px #0008}.drawer.open{display:grid}.drawer a{padding:12px;border-radius:10px;color:#dce6f2;font-size:13px}.drawer a:active,.drawer a:focus-visible{background:#398fff22;color:#fff}
+.sound-toggle{position:fixed;z-index:21;right:clamp(18px,5vw,72px);bottom:22px;border:1px solid var(--line);border-radius:30px;background:#0b1424c9;color:var(--ice);padding:10px 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(12px);cursor:pointer}.sound-toggle span{color:var(--blue);margin-right:7px}
+#journey{position:relative;z-index:2}.chapter{min-height:100svh;display:flex;align-items:center;padding:110px clamp(22px,10vw,150px) 80px;position:relative;isolation:isolate}.chapter-inner{width:min(100%,760px);opacity:0;transform:translateY(32px);filter:blur(8px)}.chapter:first-child .chapter-inner{opacity:1;transform:none;filter:none}.chapter:nth-child(odd){justify-content:flex-start}.chapter:nth-child(even){justify-content:flex-end;text-align:left}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--orange)}h1,h2,p{margin-top:0}.chapter h1{font-size:clamp(48px,8.4vw,112px);line-height:.94;letter-spacing:-.075em;max-width:820px;margin:24px 0}.chapter h2{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-.065em;margin:18px 0}.chapter p{max-width:490px;color:#c0ccda;font-size:clamp(14px,1.4vw,17px);line-height:1.8}.subline{color:#8d9caf!important;font-size:12px!important;letter-spacing:.12em;text-transform:uppercase}.clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin-top:30px}.clue{padding:18px 20px;border:1px solid #ffffff24;border-radius:15px;background:#0c1728a8;backdrop-filter:blur(15px);min-width:0}.clue small{display:block;color:#8ea4be;font-size:9px;font-weight:850;letter-spacing:.19em;text-transform:uppercase;margin-bottom:9px}.clue strong{display:block;font-size:clamp(17px,2vw,22px);letter-spacing:-.03em}.clue em{display:block;font-size:12px;color:#a8b5c7;font-style:normal;margin-top:5px;line-height:1.5}.lock-line{display:inline-flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid #ffffff2a;border-radius:40px;color:#d6e0ed;font-size:11px;letter-spacing:.13em;text-transform:uppercase;background:#0c1728a8}.lock-line b{color:var(--orange);font-size:16px}.destination-name{filter:blur(13px);user-select:none;color:#fff;letter-spacing:.05em}.reveal-copy{max-width:560px}.cta{display:inline-flex;align-items:center;gap:18px;margin-top:24px;padding:16px 20px;border-radius:12px;background:var(--orange);color:#101827;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 34px #f28a3533;transition:transform .2s,background .2s}.cta:active{transform:scale(.98);background:#ffa45c}.cta .arrow{font-size:18px}.fine-print{font-size:11px!important;color:#8999ad!important;max-width:460px;margin-top:18px;line-height:1.6!important}.progress{position:fixed;z-index:10;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));box-shadow:0 0 14px #398fff88}.chapter-index{position:fixed;z-index:10;left:clamp(18px,5vw,72px);bottom:25px;color:#8293a9;font-size:10px;letter-spacing:.18em;text-transform:uppercase}.chapter-index b{color:var(--ice);font-weight:800}.scroll-hint{position:absolute;bottom:34px;left:clamp(22px,10vw,150px);font-size:9px;letter-spacing:.2em;color:#8293a9;text-transform:uppercase;display:flex;gap:12px;align-items:center}.scroll-hint:before{content:"";height:1px;width:32px;background:var(--orange)}
+@media(max-width:767px){.site-head{padding:17px 18px}.drawer{right:18px;top:63px}.chapter{padding:100px 22px 82px;align-items:center}.chapter-inner{width:100%}.chapter h1{font-size:clamp(46px,14vw,72px)}.chapter h2{font-size:clamp(38px,11vw,58px)}.chapter p{font-size:14px}.clues{grid-template-columns:1fr;gap:9px;margin-top:22px}.clue{padding:15px 16px}.clue strong{font-size:18px}.chapter-index{left:18px;bottom:19px}.sound-toggle{right:18px;bottom:15px}.scroll-hint{left:22px;bottom:28px}.vignette{background:linear-gradient(0deg,#080d18b8,transparent 50%,#080d1870)}} 
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.cta{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas><div class="fallback-bg" aria-hidden="true"></div><div class="vignette"></div><div class="progress" id="progress"></div>
+<header class="site-head"><a class="brand" href="home.html" aria-label="Mystery Miles home">MYSTERY <span>MILES</span></a><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="drawer" id="site-drawer" aria-label="Main navigation"><a href="home.html">Home</a><a href="mystery-reveal.html">Mystery destination</a><a href="community.html">Community</a><a href="explore.html">Explore</a><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="safety.html">Safety &amp; Trust</a><a href="faq.html">FAQ</a></nav></header>
+<div class="chapter-index"><b id="chapter-number">01</b> / 05 &nbsp; THE REVEAL</div>
+<button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false"><span>◖</span> Sound off</button>
+<main id="journey">
+<section class="chapter" data-stage="0"><div class="chapter-inner"><div class="eyebrow">Mystery Miles · The unknown</div><h1>You don't choose.<br>We do.</h1><p>Your next adventure is closer than you think.</p><p class="subline">Five moments. One destination. Zero spoilers.</p></div><div class="scroll-hint">Scroll to follow the clues</div></section>
+<section class="chapter" data-stage="1"><div class="chapter-inner"><div class="eyebrow">01 · First clues</div><h2>The air feels<br>different here.</h2><p>Little details begin to tell a story. You are getting warmer.</p><div class="clues"><article class="clue"><small>Temperature</small><strong>8°C</strong><em>Cold mountain air. Keep a layer close.</em></article><article class="clue"><small>A taste of somewhere</small><strong>Thukpa</strong><em>A warming bowl, made for high-altitude evenings.</em></article></div></div></section>
+<section class="chapter" data-stage="2"><div class="chapter-inner"><div class="eyebrow">02 · Something familiar</div><h2>Listen closely.<br>You're not alone.</h2><p>A soft flutter in the wind. A greeting carried from one traveller to another.</p><div class="clues"><article class="clue"><small>Sound clue</small><strong>Prayer flags in the wind</strong><em>A quiet rhythm above the valley.</em></article><article class="clue"><small>Language clue</small><strong>“Julley”</strong><em>A Ladakhi greeting — hello, welcome, and goodbye.</em></article></div></div></section>
+<section class="chapter" data-stage="3"><div class="chapter-inner"><div class="eyebrow">03 · Almost there</div><h2>Some places are better discovered than searched.</h2><p>The outline is clearer now. The name is still yours to uncover.</p><div class="lock-line"><b>⌑</b> Destination identity encrypted</div><h2 class="destination-name" aria-label="Destination name locked">LEH · LADAKH</h2></div></section>
+<section class="chapter" data-stage="4"><div class="chapter-inner"><div class="eyebrow">04 · The reveal</div><p class="subline">Your mystery destination is</p><h2>LEH, <span style="color:var(--orange)">LADAKH.</span></h2><p class="reveal-copy">Where mountain silence meets ancient streets, prayer flags cross the sky, and every turn opens onto a bigger horizon. Your next story starts here.</p><div class="clues"><article class="clue"><small>Destination</small><strong>Leh, Ladakh</strong><em>India · The high Himalayas</em></article><article class="clue"><small>Your first feeling</small><strong>Above the ordinary</strong><em>Slow down. Look up. Take it in.</em></article></div><a class="cta" href="home.html#traveller-profile"><span>Book your mystery</span><span class="arrow">↗</span></a><p class="fine-print">This is a demonstration reveal. Current Mystery Miles registration records travel interest; it does not confirm a booking or payment.</p></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+<script>
+(function(){
+  const menuButton=document.getElementById('menu-toggle'),drawer=document.getElementById('site-drawer');
+  menuButton.addEventListener('click',()=>{const open=drawer.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';});
+  document.addEventListener('click',e=>{if(!drawer.contains(e.target)&&!menuButton.contains(e.target)){drawer.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}});
+  const mobile=matchMedia('(max-width: 767px)').matches;
+  const lowMemory=typeof navigator.deviceMemory==='number'&&navigator.deviceMemory<4;
+  let renderer=null,scene=null,camera=null,landmarkRoot=null,frame=0,particles=null,ambient=null,landmarkLight=null;
+  const canvas=document.getElementById('world'),fallback=document.querySelector('.fallback-bg');
+  const canWebGL=()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){return false;}};
+  const use3D=!lowMemory&&canWebGL()&&!!window.THREE;
+  if(!use3D){canvas.style.display='none';fallback.style.display='block';document.body.classList.add('no-3d');}
+  if(use3D){
+    try{
+      renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:'low-power'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.5:2));
+      renderer.setSize(innerWidth,innerHeight);renderer.outputEncoding=THREE.sRGBEncoding;
+      scene=new THREE.Scene();scene.background=new THREE.Color(0x080d18);
+      scene.fog=new THREE.FogExp2(0x101b2d,mobile?.026:.045);
+      camera=new THREE.PerspectiveCamera(mobile?54:48,innerWidth/innerHeight,.1,100);camera.position.set(0,1.1,13);
+      const hemi=new THREE.HemisphereLight(0x9bbce0,0x090e18,1.05);scene.add(hemi);
+      ambient=new THREE.AmbientLight(0x6685aa,.35);scene.add(ambient);
+      const key=new THREE.DirectionalLight(0xc5ddff,1.7);key.position.set(-5,8,5);scene.add(key);
+      landmarkLight=new THREE.PointLight(0x398fff,0,18);landmarkLight.position.set(1,3,-3);scene.add(landmarkLight);
+      const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x101b2d,roughness:1,metalness:0}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.15;scene.add(floor);
+      const ridgeMat=new THREE.MeshStandardMaterial({color:0x17283d,roughness:1});
+      for(let i=0;i<7;i++){const h=2.2+(i%3)*1.25,m=new THREE.Mesh(new THREE.ConeGeometry(3.2,h,5),ridgeMat);m.position.set((i-3)*4,-.15,-10-(i%2)*2);m.rotation.y=i*.7;scene.add(m);}
+      // Replace this group with a GLTFLoader-loaded GLB later; camera, fog and scroll choreography stay unchanged.
+      landmarkRoot=new THREE.Group();landmarkRoot.position.set(0,-.85,-5.5);scene.add(landmarkRoot);
+      const stone=new THREE.MeshStandardMaterial({color:0x8994a3,roughness:.92}),shadowStone=new THREE.MeshStandardMaterial({color:0x303e50,roughness:1}),roof=new THREE.MeshStandardMaterial({color:0x273d57,roughness:.85});
+      function block(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);landmarkRoot.add(m);return m;}
+      block(4.6,.45,2.6,0,0,0,shadowStone);block(3.7,1.9,2,0,1.05,0,stone);block(4.4,.22,2.5,0,2.08,0,roof);
+      for(let i=0;i<5;i++){block(.28,1.7,.28,-1.45+i*.72,1.05,1.05,shadowStone);}
+      block(2.2,.45,1.5,0,2.55,-.1,stone);block(2.8,.2,1.9,0,2.85,-.1,roof);
+      for(let i=0;i<3;i++){block(.25,1.15,.25,-.7+i*.7,3.45,-.1,stone);}
+      const top=new THREE.Mesh(new THREE.ConeGeometry(1.25,.8,4),roof);top.position.set(0,4.05,-.1);top.rotation.y=Math.PI/4;landmarkRoot.add(top);
+      landmarkRoot.scale.setScalar(mobile?.67:1);landmarkRoot.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.18;}});
+      const count=mobile?380:1000,positions=new Float32Array(count*3);for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*35;positions[i*3+1]=Math.random()*13-2;positions[i*3+2]=-Math.random()*38;}
+      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));const mat=new THREE.PointsMaterial({color:0x9db9d8,size:mobile?.025:.035,transparent:true,opacity:.35});particles=new THREE.Points(geo,mat);scene.add(particles);
+      const resize=()=>{if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.fov=mobile?54:48;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.5:2));renderer.setSize(innerWidth,innerHeight);};
+      window.addEventListener('resize',resize,{passive:true});
+      const render=()=>{frame=requestAnimationFrame(render);if(particles)particles.rotation.y+=.00018;renderer.render(scene,camera);};render();
+    }catch(err){console.warn('3D fallback enabled:',err);canvas.style.display='none';fallback.style.display='block';}
+  }
+  if(window.gsap&&window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    let lenis=null;
+    if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true,syncTouch:true,touchMultiplier:1.05});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+    const chapters=gsap.utils.toArray('.chapter'),number=document.getElementById('chapter-number'),progress=document.getElementById('progress');
+    chapters.forEach((chapter,i)=>{if(i===0)return;gsap.fromTo(chapter.querySelector('.chapter-inner'),{autoAlpha:0,y:38,filter:'blur(10px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:1,ease:'power2.out',scrollTrigger:{trigger:chapter,start:'top 68%',end:'top 28%',scrub:1}});});
+    ScrollTrigger.create({trigger:'#journey',start:'top top',end:'bottom bottom',onUpdate:self=>{progress.style.width=(self.progress*100)+'%';const index=Math.min(4,Math.floor(self.progress*5));number.textContent=String(index+1).padStart(2,'0');if(use3D&&scene&&camera&&landmarkRoot){const p=self.progress;camera.position.z=13-p*10.5;camera.position.y=1.1-p*.35;camera.position.x=Math.sin(p*Math.PI)*.42;camera.lookAt(0,.7,-4.5);scene.fog.density=(mobile?.026:.045)*(1-p*.94);landmarkLight.intensity=Math.max(0,(p-.28)*2.7);landmarkRoot.position.z=-5.5+p*3.2;landmarkRoot.traverse(o=>{if(o.isMesh&&o.material&&o.material.transparent){o.material.opacity=.18+Math.min(1,Math.max(0,(p-.28)/.58))*.82;}});}}});
+    if(lenis){document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){e.preventDefault();lenis.scrollTo(target);}}));}
+  }else{
+    document.querySelectorAll('.chapter-inner').forEach(el=>{el.style.opacity=1;el.style.transform='none';el.style.filter='none';});
+  }
+  // Tiny generated ambient tones keep the Howler controls functional without shipping large audio files.
+  function toneData(freq,second){const rate=8000,duration=2,samples=rate*duration,bytes=new ArrayBuffer(44+samples),v=new DataView(bytes);function str(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}str(0,'RIFF');v.setUint32(4,36+samples,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate,true);v.setUint16(32,1,true);v.setUint16(34,8,true);str(36,'data');v.setUint32(40,samples,true);for(let i=0;i<samples;i++){const t=i/rate,fade=Math.min(1,t*3,(duration-t)*3),wave=Math.sin(2*Math.PI*freq*t)*.45+Math.sin(2*Math.PI*second*t)*.2;v.setUint8(44+i,Math.max(0,Math.min(255,128+wave*fade*34)));}let binary='';const arr=new Uint8Array(bytes);for(let i=0;i<arr.length;i++)binary+=String.fromCharCode(arr[i]);return 'data:audio/wav;base64,'+btoa(binary);}
+  const sounds=[92,110,130,147,174].map((f,i)=>new Howl({src:[toneData(f,f*1.5)],format:['wav'],loop:true,volume:.12,html5:false}));
+  let soundOn=false,currentSound=-1,currentStage=0;
+  function setStage(i){currentStage=i;if(!soundOn)return;if(currentSound===i)return;if(currentSound>=0)sounds[currentSound].fade(.12,0,350);sounds[i].volume(0);sounds[i].play();sounds[i].fade(0,.12,500);currentSound=i;}
+  const soundButton=document.getElementById('sound-toggle');
+  soundButton.addEventListener('click',()=>{soundOn=!soundOn;soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.innerHTML=soundOn?'<span>◖</span> Sound on':'<span>◖</span> Sound off';if(soundOn){if(window.Howler)Howler.mute(false);setStage(currentStage);}else{sounds.forEach(s=>s.fade(s.volume(),0,250));setTimeout(()=>sounds.forEach(s=>s.stop()),280);currentSound=-1;}});
+  if(window.ScrollTrigger){ScrollTrigger.create({trigger:'#journey',start:'top top',end:'bottom bottom',onUpdate:self=>setStage(Math.min(4,Math.floor(self.progress*5))) });}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(renderer)cancelAnimationFrame(frame);sounds.forEach(s=>s.pause());}else{if(renderer){const draw=()=>{frame=requestAnimationFrame(draw);renderer.render(scene,camera);};draw();}if(soundOn&&currentSound>=0)sounds[currentSound].play();}});
+  window.addEventListener('pagehide',()=>{if(renderer){cancelAnimationFrame(frame);renderer.dispose();}sounds.forEach(s=>s.unload());});
+})();
+</script>
+</body></html>
