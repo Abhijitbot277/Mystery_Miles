@@ -41,9 +41,10 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 </div>
 <div class="section-head"><h2>Adventure missions</h2></div>
 <div id="missions" style="display:grid;gap:9px">
-<div class="feature mission" data-kind="walk" data-xp="40"><div class="feature-icon">🚶</div><div style="flex:1"><strong>Walking trail</strong><p>Explore a place on foot · +40 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="photo" data-xp="30"><div class="feature-icon">📸</div><div style="flex:1"><strong>Photo challenge</strong><p>Capture a memorable moment · +30 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Local food explorer</strong><p>Try a local dish · +35 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Culture seeker</strong><p>Discover a local story · +50 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Meet someone new</strong><p>Join a group activity · +40 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Nature spotter</strong><p>Find a beautiful natural spot · +35 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="mountain" data-xp="55"><div class="feature-icon">⛰️</div><div style="flex:1"><strong>Mountain hike</strong><p>Take on a mountain trail · +55 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Sunrise / sunset</strong><p>Catch the golden hour · +30 XP</p></div><button class="cta">Complete</button></div>
-</div>
-<div class="section-head"><h2>Activities you can collect</h2></div>
+<div class="feature mission" data-kind="walk" data-xp="40"><div class="feature-icon">🚶</div><div style="flex:1"><strong>Walking trail</strong><p>Explore a place on foot · +40 XP</p></div><button class="cta">Complete</button></div>
+<div class="feature mission" data-kind="photo" data-xp="30"><div class="feature-icon">📸</div><div style="flex:1"><strong>Photo challenge</strong><p>Capture a memorable moment · +30 XP</p></div><button class="cta">Complete</button></div>
+<div class="feature mission" data-kind="mountain" data-xp="55"><div class="feature-icon">⛰️</div><div style="flex:1"><strong>Mountain hike</strong><p>Take on a mountain trail · +55 XP</p></div><button class="cta">Complete</button></div>
+</div><div class="section-head"><h2>Activities you can collect</h2></div>
 <div class="activity-chips"><span>🥾 Hiking</span><span>📷 Photography</span><span>🚴 Cycling</span><span>🧗 Adventure</span><span>🍜 Food trails</span><span>🎨 Art</span><span>🐦 Birdwatching</span><span>🏖️ Beach</span><span>🧘 Relaxation</span><span>🎶 Music</span><span>🛍️ Shopping</span><span>🌌 Stargazing</span><span>🏕️ Camping</span><span>🚣 Water sports</span></div>
 <div class="section-head"><h2>Log your distance</h2></div>
 <div class="feature"><div style="flex:1"><strong>Add journey distance</strong><p>Enter distance travelled to update your stats.</p><input id="distance-input" type="number" min="0.1" step="0.1" placeholder="Distance in km" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin-top:8px"></div><button class="cta" id="log-distance">Add</button></div>
@@ -51,7 +52,7 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 </section>
 <script>
 const saved=JSON.parse(localStorage.getItem('mm-game')||'{}');
-const state={xp:320,distance:0,walk:0,photos:0,food:0,missions:0,counts:{},...saved};
+const state={xp:320,distance:0,walk:0,photos:0,missions:0,counts:{},...saved};
 state.counts=state.counts||{};
 function save(){localStorage.setItem('mm-game',JSON.stringify(state));}
 function setBadge(key,current,target,label){const unlocked=current>=target;const status=document.getElementById('badge-'+key);const progress=document.getElementById('progress-'+key);status.textContent=unlocked?'UNLOCKED':'LOCKED';status.classList.toggle('unlocked',unlocked);progress.textContent=unlocked?'Badge earned!':current+' / '+target+' '+label;}
