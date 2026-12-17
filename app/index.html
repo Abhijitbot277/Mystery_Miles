@@ -65,10 +65,6 @@ document.getElementById('log-distance').addEventListener('click',()=>{let input=
 </main>
 <nav class="bottom" aria-label="App navigation"><a class="active" href="#top"><b>⌂</b>Home</a><a href="#game"><b>🎮</b>Game</a><a href="#customise" onclick="showNotice('Trip customisation will be available inside the app soon.')"><b>✧</b>Customise</a><a href="#community" onclick="showNotice('Community features will be available inside the app soon.')"><b>♡</b>Community</a><a href="#profile" onclick="showNotice('Your profile will be available inside the app soon.')"><b>◉</b>Profile</a></nav>
 <script>
-const search=document.getElementById('search'),cards=[...document.querySelectorAll('.tile')],empty=document.getElementById('empty');
-function filter(q=''){let visible=0;cards.forEach(c=>{const ok=(c.innerText+' '+c.dataset.tags).toLowerCase().includes(q.toLowerCase());c.style.display=ok?'':'none';if(ok)visible++});empty.style.display=visible?'none':'block'}
-search.addEventListener('input',e=>filter(e.target.value));
-document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>{search.value=b.dataset.filter;filter(b.dataset.filter)}));
 function showNotice(msg){const n=document.getElementById('notice');n.textContent=msg;n.style.display='block';setTimeout(()=>n.style.display='none',3500)}
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
