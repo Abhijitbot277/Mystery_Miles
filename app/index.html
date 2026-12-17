@@ -24,18 +24,37 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 <body>
 <header class="top"><div class="toprow"><div><div class="brand">mystery<span>miles.</span></div><div class="location">✦ Your next story starts somewhere</div></div><button class="avatar" aria-label="Profile" onclick="showNotice('Profile and account features are coming next.')">A</button></div><label class="search">⌕ <input id="search" type="search" placeholder="Search experiences, moods, journeys..." aria-label="Search experiences"></label></header>
 <main>
-<div class="welcome"><div><h1>Explore journeys</h1><p>Find a trip that feels like you.</p></div><span style="font-size:23px">✧</span></div>
+<div class="welcome"><div><h1>Your adventure game</h1><p>Every mile, moment and memory moves you forward.</p></div><span style="font-size:23px">✧</span></div>
 <nav class="categories" aria-label="Trip categories">
 <button class="category" data-filter="solo"><span class="cat-icon">🧍</span>Solo trips</button><button class="category" data-filter="friends"><span class="cat-icon">👯</span>With friends</button><button class="category" data-filter="nature"><span class="cat-icon">🌿</span>Nature</button><button class="category" data-filter="adventure"><span class="cat-icon">🏔️</span>Adventure</button><button class="category" data-filter="slow"><span class="cat-icon">🌅</span>Slow escapes</button><button class="category" data-filter="culture"><span class="cat-icon">🏛️</span>Culture</button>
 </nav>
 <section class="banner"><small>THE UNKNOWN IS CALLING</small><h2>Your destination.<br>Our little secret.</h2><p>Meet your kind of people. Choose your vibe. Let the destination surprise you.</p><button class="cta" onclick="showNotice('Journey setup will be available inside the app soon.')">Start your journey →</button></section>
-<div class="section-head"><h2>Find your kind of escape</h2><a href="#tiles">DISCOVER MORE ↓</a></div>
-<section class="tiles" id="tiles">
-<article class="tile" data-tags="nature slow solo"><div class="tile-art">🌲</div><div class="tile-body"><strong>Into the wild</strong><p>Quiet trails, fresh air and a slower pace.</p><span class="pill">NATURE · SLOW</span></div></article>
-<article class="tile" data-tags="adventure friends"><div class="tile-art">🧗</div><div class="tile-body"><strong>Chase the thrill</strong><p>For curious minds and high-energy days.</p><span class="pill">ADVENTURE</span></div></article>
-<article class="tile" data-tags="culture solo friends"><div class="tile-art">🏘️</div><div class="tile-body"><strong>Stories & streets</strong><p>Local culture, hidden corners and food.</p><span class="pill">CULTURE</span></div></article>
-<article class="tile" data-tags="slow solo"><div class="tile-art">🌊</div><div class="tile-body"><strong>Somewhere by the sea</strong><p>Unhurried moments and open horizons.</p><span class="pill">SLOW ESCAPE</span></div></article>
-</section><p class="empty" id="empty">No matching experiences. Try another search.</p>
+<section id="game">
+<div class="section-head"><h2>Journey progress</h2><span id="xp-total" class="pill">320 XP</span></div>
+<div class="feature"><div class="feature-icon">🧭</div><div><strong>Level 2 · Explorer</strong><p>320 XP earned · 500 XP to next level</p><div style="height:7px;background:#eee;border-radius:9px;margin-top:8px"><div id="xp-bar" style="height:7px;width:64%;background:#c17d98;border-radius:9px"></div></div></div></div>
+<div class="section-head"><h2>Your journey stats</h2></div>
+<div class="tiles">
+<div class="tile"><div class="tile-body"><strong>🛣️ <span id="distance-stat">0.0 km</span></strong><p>Total journey distance</p></div></div>
+<div class="tile"><div class="tile-body"><strong>🚶 <span id="walk-stat">0 min</span></strong><p>Walking time</p></div></div>
+<div class="tile"><div class="tile-body"><strong>📸 <span id="photo-stat">0</span></strong><p>Photo missions</p></div></div>
+<div class="tile"><div class="tile-body"><strong>🏅 <span id="mission-stat">0</span></strong><p>Missions completed</p></div></div>
+</div>
+<div class="section-head"><h2>Adventure missions</h2></div>
+<div id="missions" style="display:grid;gap:9px">
+<div class="feature mission" data-kind="walk" data-xp="40"><div class="feature-icon">🚶</div><div style="flex:1"><strong>Walking trail</strong><p>Explore a place on foot · +40 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="photo" data-xp="30"><div class="feature-icon">📸</div><div style="flex:1"><strong>Photo challenge</strong><p>Capture a memorable moment · +30 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="food" data-xp="35"><div class="feature-icon">🍜</div><div style="flex:1"><strong>Local food explorer</strong><p>Try a local dish · +35 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="culture" data-xp="50"><div class="feature-icon">🏛️</div><div style="flex:1"><strong>Culture seeker</strong><p>Discover a local story · +50 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="people" data-xp="40"><div class="feature-icon">🤝</div><div style="flex:1"><strong>Meet someone new</strong><p>Join a group activity · +40 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="nature" data-xp="35"><div class="feature-icon">🌿</div><div style="flex:1"><strong>Nature spotter</strong><p>Find a beautiful natural spot · +35 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="cycling" data-xp="45"><div class="feature-icon">🚴</div><div style="flex:1"><strong>Cycling route</strong><p>Explore on two wheels · +45 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="sunrise" data-xp="30"><div class="feature-icon">🌅</div><div style="flex:1"><strong>Sunrise / sunset</strong><p>Catch the golden hour · +30 XP</p></div><button class="cta">Complete</button></div>
+</div>
+<div class="section-head"><h2>Activities you can collect</h2></div>
+<div class="activity-chips"><span>🥾 Hiking</span><span>📷 Photography</span><span>🚴 Cycling</span><span>🧗 Adventure</span><span>🍜 Food trails</span><span>🎨 Art</span><span>🐦 Birdwatching</span><span>🏖️ Beach</span><span>🧘 Relaxation</span><span>🎶 Music</span><span>🛍️ Shopping</span><span>🌌 Stargazing</span><span>🏕️ Camping</span><span>🚣 Water sports</span></div>
+<div class="section-head"><h2>Log your distance</h2></div>
+<div class="feature"><div style="flex:1"><strong>Add journey distance</strong><p>Enter distance travelled to update your stats.</p><input id="distance-input" type="number" min="0.1" step="0.1" placeholder="Distance in km" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin-top:8px"></div><button class="cta" id="log-distance">Add</button></div>
+<p style="font-size:10px;color:var(--muted);line-height:1.5">Prototype note: distance is entered manually and stats are saved on this device. Automatic GPS, step counting and photo verification require permission and further integration.</p>
+</section>
+<script>
+const state=JSON.parse(localStorage.getItem('mm-game')||'{"xp":320,"distance":0,"walk":0,"photos":0,"missions":0,"done":[]}');
+function render(){document.getElementById('xp-total').textContent=state.xp+' XP';document.getElementById('distance-stat').textContent=state.distance.toFixed(1)+' km';document.getElementById('walk-stat').textContent=state.walk+' min';document.getElementById('photo-stat').textContent=state.photos;document.getElementById('mission-stat').textContent=state.missions;document.getElementById('xp-bar').style.width=Math.min(100,(state.xp%500)/5)+'%';document.querySelectorAll('.mission').forEach(m=>{let done=state.done.includes(m.dataset.kind);m.querySelector('button').textContent=done?'Done':'Complete';m.querySelector('button').disabled=done;});}
+document.querySelectorAll('.mission button').forEach(btn=>btn.addEventListener('click',()=>{let m=btn.closest('.mission'),k=m.dataset.kind;if(state.done.includes(k))return;state.done.push(k);state.xp+=Number(m.dataset.xp);state.missions++;if(k==='walk')state.walk+=30;if(k==='photo')state.photos++;localStorage.setItem('mm-game',JSON.stringify(state));render();}));
+document.getElementById('log-distance').addEventListener('click',()=>{let input=document.getElementById('distance-input'),n=Number(input.value);if(n<=0||n>500){showNotice('Enter a distance between 0.1 and 500 km.');return;}state.distance=Number((state.distance+n).toFixed(1));state.xp+=Math.round(n*5);localStorage.setItem('mm-game',JSON.stringify(state));input.value='';render();showNotice('Distance added!');});render();
+</script>
 <div class="section-head"><h2>How Mystery Miles works</h2></div>
 <div class="feature"><div class="feature-icon">🧭</div><div><strong>Choose your travel vibe</strong><p>Tell us how you like to travel. We use your preferences to shape your experience.</p></div></div>
 <div class="feature" style="margin-top:10px"><div class="feature-icon">🤝</div><div><strong>Meet your travel group</strong><p>Get matched with people looking for a similar kind of journey.</p></div></div>
@@ -44,7 +63,7 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 <div class="feature" id="customise"><div class="feature-icon">⚙️</div><div><strong>Personalise your trip</strong><p>Set your group, interests and travel energy before you begin.</p></div></div>
 <div class="notice" id="notice" role="status"></div>
 </main>
-<nav class="bottom" aria-label="App navigation"><a class="active" href="#top"><b>⌂</b>Home</a><a href="#tiles"><b>⌕</b>Explore</a><a href="#customise" onclick="showNotice('Trip customisation will be available inside the app soon.')"><b>✧</b>Customise</a><a href="#community" onclick="showNotice('Community features will be available inside the app soon.')"><b>♡</b>Community</a><a href="#profile" onclick="showNotice('Your profile will be available inside the app soon.')"><b>◉</b>Profile</a></nav>
+<nav class="bottom" aria-label="App navigation"><a class="active" href="#top"><b>⌂</b>Home</a><a href="#game"><b>🎮</b>Game</a><a href="#customise" onclick="showNotice('Trip customisation will be available inside the app soon.')"><b>✧</b>Customise</a><a href="#community" onclick="showNotice('Community features will be available inside the app soon.')"><b>♡</b>Community</a><a href="#profile" onclick="showNotice('Your profile will be available inside the app soon.')"><b>◉</b>Profile</a></nav>
 <script>
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.tile')],empty=document.getElementById('empty');
 function filter(q=''){let visible=0;cards.forEach(c=>{const ok=(c.innerText+' '+c.dataset.tags).toLowerCase().includes(q.toLowerCase());c.style.display=ok?'':'none';if(ok)visible++});empty.style.display=visible?'none':'block'}
