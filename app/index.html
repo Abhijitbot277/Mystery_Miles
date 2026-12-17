@@ -17,7 +17,7 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:white;border-radius:15px;overflow:hidden;border:1px solid var(--line)}.tile-art{height:112px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#d9e0dc,#8da59c)}.tile:nth-child(2) .tile-art{background:linear-gradient(145deg,#e9d6c4,#b88c72)}.tile:nth-child(3) .tile-art{background:linear-gradient(145deg,#d5dce8,#8799b6)}.tile:nth-child(4) .tile-art{background:linear-gradient(145deg,#e8d9df,#b88fa2)}.tile-body{padding:12px}.tile-body strong{font-size:13px}.tile-body p{font-size:11px;line-height:1.45;color:var(--muted);margin:5px 0 10px}.pill{display:inline-block;background:#f8edf1;color:#925c72;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800}
 .feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;gap:13px;align-items:center}.feature-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#f8edf1;display:grid;place-items:center;font-size:23px}.feature strong{font-size:13px}.feature p{font-size:11px;color:var(--muted);line-height:1.45;margin:4px 0 0}
 .bottom{position:fixed;z-index:12;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom))}.bottom a{color:#8b858a;text-decoration:none;text-align:center;font-size:9px;font-weight:750;min-width:55px}.bottom a b{display:block;font-size:20px;margin-bottom:3px}.bottom a.active{color:#9c5d76}
-.notice{display:none;margin-top:12px;background:#fff5e9;border:1px solid #f0dfc8;color:#6b5338;border-radius:10px;padding:11px;font-size:12px}.empty{display:none;color:var(--muted);font-size:12px;padding:14px}
+.activity-chips{display:flex;flex-wrap:wrap;gap:7px}.activity-chips span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 10px;font-size:11px;font-weight:700;color:#625761}.mission button:disabled{opacity:.7;cursor:default}.badge-status{display:inline-block;background:#f8edf1;color:#925c72;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800}.badge-status.unlocked{background:#e8f4eb;color:#34734a}.badge-progress{font-size:10px;color:var(--muted);margin-top:6px}.notice{display:none;margin-top:12px;background:#fff5e9;border:1px solid #f0dfc8;color:#6b5338;border-radius:10px;padding:11px;font-size:12px}.empty{display:none;color:var(--muted);font-size:12px;padding:14px}
 @media(min-width:700px){body{padding-bottom:0}.top{padding-left:max(16px,calc((100% - 728px)/2));padding-right:max(16px,calc((100% - 728px)/2))}.bottom{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0}}
 </style>
 </head>
@@ -50,11 +50,41 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 <p style="font-size:10px;color:var(--muted);line-height:1.5">Prototype note: distance is entered manually and stats are saved on this device. Automatic GPS, step counting and photo verification require permission and further integration.</p>
 </section>
 <script>
-const state=JSON.parse(localStorage.getItem('mm-game')||'{"xp":320,"distance":0,"walk":0,"photos":0,"missions":0,"done":[]}');
-function render(){document.getElementById('xp-total').textContent=state.xp+' XP';document.getElementById('distance-stat').textContent=state.distance.toFixed(1)+' km';document.getElementById('walk-stat').textContent=state.walk+' min';document.getElementById('photo-stat').textContent=state.photos;document.getElementById('mission-stat').textContent=state.missions;document.getElementById('xp-bar').style.width=Math.min(100,(state.xp%500)/5)+'%';document.querySelectorAll('.mission').forEach(m=>{let done=state.done.includes(m.dataset.kind);m.querySelector('button').textContent=done?'Done':'Complete';m.querySelector('button').disabled=done;});}
-document.querySelectorAll('.mission button').forEach(btn=>btn.addEventListener('click',()=>{let m=btn.closest('.mission'),k=m.dataset.kind;if(state.done.includes(k))return;state.done.push(k);state.xp+=Number(m.dataset.xp);state.missions++;if(k==='walk')state.walk+=30;if(k==='photo')state.photos++;localStorage.setItem('mm-game',JSON.stringify(state));render();}));
-document.getElementById('log-distance').addEventListener('click',()=>{let input=document.getElementById('distance-input'),n=Number(input.value);if(n<=0||n>500){showNotice('Enter a distance between 0.1 and 500 km.');return;}state.distance=Number((state.distance+n).toFixed(1));state.xp+=Math.round(n*5);localStorage.setItem('mm-game',JSON.stringify(state));input.value='';render();showNotice('Distance added!');});render();
-</script>
+const saved=JSON.parse(localStorage.getItem('mm-game')||'{}');
+const state={xp:320,distance:0,walk:0,photos:0,food:0,missions:0,counts:{},...saved};
+state.counts=state.counts||{};
+function save(){localStorage.setItem('mm-game',JSON.stringify(state));}
+function setBadge(key,current,target,label){const unlocked=current>=target;const status=document.getElementById('badge-'+key);const progress=document.getElementById('progress-'+key);status.textContent=unlocked?'UNLOCKED':'LOCKED';status.classList.toggle('unlocked',unlocked);progress.textContent=unlocked?'Badge earned!':current+' / '+target+' '+label;}
+function render(){
+ document.getElementById('xp-total').textContent=state.xp+' XP';
+ document.getElementById('distance-stat').textContent=state.distance.toFixed(1)+' km';
+ document.getElementById('walk-stat').textContent=state.walk+' min';
+ document.getElementById('photo-stat').textContent=state.photos;
+ document.getElementById('mission-stat').textContent=state.missions;
+ document.getElementById('xp-bar').style.width=(state.xp%500)/5+'%';
+ document.querySelectorAll('.mission').forEach(m=>{const count=state.counts[m.dataset.kind]||0;const b=m.querySelector('button');b.textContent=count?'Log again ('+count+')':'Complete';b.disabled=false;});
+ setBadge('trail',state.counts.walk||0,1,'walks');
+ setBadge('photo',state.photos,5,'photos');
+ setBadge('food',state.food,3,'food experiences');
+ setBadge('miles',state.distance,25,'km');
+}
+document.querySelectorAll('.mission button').forEach(btn=>btn.addEventListener('click',()=>{
+ const m=btn.closest('.mission'),k=m.dataset.kind;
+ state.counts[k]=(state.counts[k]||0)+1;
+ state.xp+=Number(m.dataset.xp);state.missions++;
+ if(k==='walk')state.walk+=30;
+ if(k==='photo')state.photos++;
+ if(k==='food')state.food++;
+ save();render();
+}));
+document.getElementById('log-distance').addEventListener('click',()=>{
+ const input=document.getElementById('distance-input'),n=Number(input.value);
+ if(!Number.isFinite(n)||n<=0||n>500){showNotice('Enter a distance between 0.1 and 500 km.');return;}
+ state.distance=Number((state.distance+n).toFixed(1));state.xp+=Math.round(n*5);
+ save();input.value='';render();showNotice('Distance added and badge progress updated.');
+});
+render();
+</script>>
 <div class="section-head"><h2>How Mystery Miles works</h2></div>
 <div class="feature"><div class="feature-icon">🧭</div><div><strong>Choose your travel vibe</strong><p>Tell us how you like to travel. We use your preferences to shape your experience.</p></div></div>
 <div class="feature" style="margin-top:10px"><div class="feature-icon">🤝</div><div><strong>Meet your travel group</strong><p>Get matched with people looking for a similar kind of journey.</p></div></div>
@@ -63,10 +93,10 @@ document.getElementById('log-distance').addEventListener('click',()=>{let input=
 <div class="feature" id="customise"><div class="feature-icon">⚙️</div><div><strong>Personalise your trip</strong><p>Set your group, interests and travel energy before you begin.</p></div></div>
 <div class="section-head" id="badges"><h2>Your badges</h2><span class="pill">COLLECTION</span></div>
 <div class="tiles">
-<article class="tile"><div class="tile-art">🥾</div><div class="tile-body"><strong>Trail Starter</strong><p>Complete your first walking mission.</p><span class="pill">LOCKED</span></div></article>
-<article class="tile"><div class="tile-art">📸</div><div class="tile-body"><strong>Memory Maker</strong><p>Complete 5 photo missions.</p><span class="pill">LOCKED</span></div></article>
-<article class="tile"><div class="tile-art">🍜</div><div class="tile-body"><strong>Local Foodie</strong><p>Try 3 local food experiences.</p><span class="pill">LOCKED</span></div></article>
-<article class="tile"><div class="tile-art">🧭</div><div class="tile-body"><strong>Miles Explorer</strong><p>Travel 25 km on your journeys.</p><span class="pill">LOCKED</span></div></article>
+<article class="tile badge-card" data-badge="trail"><div class="tile-art">🥾</div><div class="tile-body"><strong>Trail Starter</strong><p>Complete your first walking mission.</p><span class="badge-status" id="badge-trail">LOCKED</span><div class="badge-progress" id="progress-trail">0 / 1 walks</div></div></article>
+<article class="tile badge-card" data-badge="photo"><div class="tile-art">📸</div><div class="tile-body"><strong>Memory Maker</strong><p>Complete 5 photo missions.</p><span class="badge-status" id="badge-photo">LOCKED</span><div class="badge-progress" id="progress-photo">0 / 5 photos</div></div></article>
+<article class="tile badge-card" data-badge="food"><div class="tile-art">🍜</div><div class="tile-body"><strong>Local Foodie</strong><p>Try 3 local food experiences.</p><span class="badge-status" id="badge-food">LOCKED</span><div class="badge-progress" id="progress-food">0 / 3 food experiences</div></div></article>
+<article class="tile badge-card" data-badge="miles"><div class="tile-art">🧭</div><div class="tile-body"><strong>Miles Explorer</strong><p>Travel 25 km on your journeys.</p><span class="badge-status" id="badge-miles">LOCKED</span><div class="badge-progress" id="progress-miles">0 / 25 km</div></div></article>
 </div>
 <div class="notice" id="notice" role="status"></div>
 </main>
