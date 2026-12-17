@@ -35,7 +35,7 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 <div class="section-head"><h2>Your journey stats</h2></div>
 <div class="tiles">
 <div class="tile"><div class="tile-body"><strong>🛣️ <span id="distance-stat">0.0 km</span></strong><p>Total journey distance</p></div></div>
-<div class="tile"><div class="tile-body"><strong>🚶 <span id="walk-stat">0 min</span></strong><p>Walking time</p></div></div>
+<div class="tile"><div class="tile-body"><strong>👣 <span id="steps-stat">0</span></strong><p>Steps</p></div></div>
 <div class="tile"><div class="tile-body"><strong>📸 <span id="photo-stat">0</span></strong><p>Photo missions</p></div></div>
 <div class="tile"><div class="tile-body"><strong>🏅 <span id="mission-stat">0</span></strong><p>Missions completed</p></div></div>
 </div>
@@ -52,14 +52,14 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 </section>
 <script>
 const saved=JSON.parse(localStorage.getItem('mm-game')||'{}');
-const state={xp:320,distance:0,walk:0,photos:0,missions:0,counts:{},...saved};
+const state={xp:320,distance:0,steps:0,photos:0,missions:0,counts:{},...saved};
 state.counts=state.counts||{};
 function save(){localStorage.setItem('mm-game',JSON.stringify(state));}
 function setBadge(key,current,target,label){const unlocked=current>=target;const status=document.getElementById('badge-'+key);const progress=document.getElementById('progress-'+key);status.textContent=unlocked?'UNLOCKED':'LOCKED';status.classList.toggle('unlocked',unlocked);progress.textContent=unlocked?'Badge earned!':current+' / '+target+' '+label;}
 function render(){
  document.getElementById('xp-total').textContent=state.xp+' XP';
  document.getElementById('distance-stat').textContent=state.distance.toFixed(1)+' km';
- document.getElementById('walk-stat').textContent=state.walk+' min';
+ document.getElementById('steps-stat').textContent=(state.steps||0).toLocaleString();
  document.getElementById('photo-stat').textContent=state.photos;
  document.getElementById('mission-stat').textContent=state.missions;
  document.getElementById('xp-bar').style.width=(state.xp%500)/5+'%';
@@ -73,7 +73,7 @@ document.querySelectorAll('.mission button').forEach(btn=>btn.addEventListener('
  const m=btn.closest('.mission'),k=m.dataset.kind;
  state.counts[k]=(state.counts[k]||0)+1;
  state.xp+=Number(m.dataset.xp);state.missions++;
- if(k==='walk')state.walk+=30;
+ if(k==='walk')state.steps=(state.steps||0)+2500;
  if(k==='photo')state.photos++;
 
  save();render();
