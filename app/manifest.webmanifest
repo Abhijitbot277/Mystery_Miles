@@ -1,0 +1,10 @@
+{
+  "name": "Mystery Miles",
+  "short_name": "Mystery Miles",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f3",
+  "theme_color": "#342b32",
+  "description": "Discover your next surprise journey."
+}
