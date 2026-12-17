@@ -41,7 +41,7 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 </div>
 <div class="section-head"><h2>Adventure missions</h2></div>
 <div id="missions" style="display:grid;gap:9px">
-<div class="feature mission" data-kind="walk" data-xp="40"><div class="feature-icon">🚶</div><div style="flex:1"><strong>Walking trail</strong><p>Explore a place on foot · +40 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="photo" data-xp="30"><div class="feature-icon">📸</div><div style="flex:1"><strong>Photo challenge</strong><p>Capture a memorable moment · +30 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="food" data-xp="35"><div class="feature-icon">🍜</div><div style="flex:1"><strong>Local food explorer</strong><p>Try a local dish · +35 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="culture" data-xp="50"><div class="feature-icon">🏛️</div><div style="flex:1"><strong>Culture seeker</strong><p>Discover a local story · +50 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="people" data-xp="40"><div class="feature-icon">🤝</div><div style="flex:1"><strong>Meet someone new</strong><p>Join a group activity · +40 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="nature" data-xp="35"><div class="feature-icon">🌿</div><div style="flex:1"><strong>Nature spotter</strong><p>Find a beautiful natural spot · +35 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="mountain" data-xp="55"><div class="feature-icon">⛰️</div><div style="flex:1"><strong>Mountain hike</strong><p>Take on a mountain trail · +55 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="sunrise" data-xp="30"><div class="feature-icon">🌅</div><div style="flex:1"><strong>Sunrise / sunset</strong><p>Catch the golden hour · +30 XP</p></div><button class="cta">Complete</button></div>
+<div class="feature mission" data-kind="walk" data-xp="40"><div class="feature-icon">🚶</div><div style="flex:1"><strong>Walking trail</strong><p>Explore a place on foot · +40 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="photo" data-xp="30"><div class="feature-icon">📸</div><div style="flex:1"><strong>Photo challenge</strong><p>Capture a memorable moment · +30 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Local food explorer</strong><p>Try a local dish · +35 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Culture seeker</strong><p>Discover a local story · +50 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Meet someone new</strong><p>Join a group activity · +40 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Nature spotter</strong><p>Find a beautiful natural spot · +35 XP</p></div><button class="cta">Complete</button></div><div class="feature mission" data-kind="mountain" data-xp="55"><div class="feature-icon">⛰️</div><div style="flex:1"><strong>Mountain hike</strong><p>Take on a mountain trail · +55 XP</p></div><button class="cta">Complete</button></div><div style="flex:1"><strong>Sunrise / sunset</strong><p>Catch the golden hour · +30 XP</p></div><button class="cta">Complete</button></div>
 </div>
 <div class="section-head"><h2>Activities you can collect</h2></div>
 <div class="activity-chips"><span>🥾 Hiking</span><span>📷 Photography</span><span>🚴 Cycling</span><span>🧗 Adventure</span><span>🍜 Food trails</span><span>🎨 Art</span><span>🐦 Birdwatching</span><span>🏖️ Beach</span><span>🧘 Relaxation</span><span>🎶 Music</span><span>🛍️ Shopping</span><span>🌌 Stargazing</span><span>🏕️ Camping</span><span>🚣 Water sports</span></div>
@@ -65,7 +65,7 @@ function render(){
  document.querySelectorAll('.mission').forEach(m=>{const count=state.counts[m.dataset.kind]||0;const b=m.querySelector('button');b.textContent=count?'Log again ('+count+')':'Complete';b.disabled=false;});
  setBadge('trail',state.counts.walk||0,1,'walks');
  setBadge('photo',state.photos,5,'photos');
- setBadge('food',state.food,3,'food experiences');
+
  setBadge('miles',state.distance,25,'km');
 }
 document.querySelectorAll('.mission button').forEach(btn=>btn.addEventListener('click',()=>{
@@ -74,7 +74,7 @@ document.querySelectorAll('.mission button').forEach(btn=>btn.addEventListener('
  state.xp+=Number(m.dataset.xp);state.missions++;
  if(k==='walk')state.walk+=30;
  if(k==='photo')state.photos++;
- if(k==='food')state.food++;
+
  save();render();
 }));
 document.getElementById('log-distance').addEventListener('click',()=>{
@@ -95,7 +95,7 @@ render();
 <div class="tiles">
 <article class="tile badge-card" data-badge="trail"><div class="tile-art">🥾</div><div class="tile-body"><strong>Trail Starter</strong><p>Complete your first walking mission.</p><span class="badge-status" id="badge-trail">LOCKED</span><div class="badge-progress" id="progress-trail">0 / 1 walks</div></div></article>
 <article class="tile badge-card" data-badge="photo"><div class="tile-art">📸</div><div class="tile-body"><strong>Memory Maker</strong><p>Complete 5 photo missions.</p><span class="badge-status" id="badge-photo">LOCKED</span><div class="badge-progress" id="progress-photo">0 / 5 photos</div></div></article>
-<article class="tile badge-card" data-badge="food"><div class="tile-art">🍜</div><div class="tile-body"><strong>Local Foodie</strong><p>Try 3 local food experiences.</p><span class="badge-status" id="badge-food">LOCKED</span><div class="badge-progress" id="progress-food">0 / 3 food experiences</div></div></article>
+
 <article class="tile badge-card" data-badge="miles"><div class="tile-art">🧭</div><div class="tile-body"><strong>Miles Explorer</strong><p>Travel 25 km on your journeys.</p><span class="badge-status" id="badge-miles">LOCKED</span><div class="badge-progress" id="progress-miles">0 / 25 km</div></div></article>
 </div>
 <div class="notice" id="notice" role="status"></div>
