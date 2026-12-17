@@ -28,8 +28,8 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 <nav class="categories" aria-label="Trip categories">
 <button class="category" data-filter="solo"><span class="cat-icon">🧍</span>Solo trips</button><button class="category" data-filter="friends"><span class="cat-icon">👯</span>With friends</button><button class="category" data-filter="nature"><span class="cat-icon">🌿</span>Nature</button><button class="category" data-filter="adventure"><span class="cat-icon">🏔️</span>Adventure</button><button class="category" data-filter="slow"><span class="cat-icon">🌅</span>Slow escapes</button><button class="category" data-filter="culture"><span class="cat-icon">🏛️</span>Culture</button>
 </nav>
-<section class="banner"><small>THE UNKNOWN IS CALLING</small><h2>Your destination.<br>Our little secret.</h2><p>Meet your kind of people. Choose your vibe. Let the destination surprise you.</p><button class="cta" onclick="location.href='../index.html'">Start your journey →</button></section>
-<div class="section-head"><h2>Find your kind of escape</h2><a href="../home.html">DISCOVER MORE ↗</a></div>
+<section class="banner"><small>THE UNKNOWN IS CALLING</small><h2>Your destination.<br>Our little secret.</h2><p>Meet your kind of people. Choose your vibe. Let the destination surprise you.</p><button class="cta" onclick="showNotice('Journey setup will be available inside the app soon.')">Start your journey →</button></section>
+<div class="section-head"><h2>Find your kind of escape</h2><a href="#tiles">DISCOVER MORE ↓</a></div>
 <section class="tiles" id="tiles">
 <article class="tile" data-tags="nature slow solo"><div class="tile-art">🌲</div><div class="tile-body"><strong>Into the wild</strong><p>Quiet trails, fresh air and a slower pace.</p><span class="pill">NATURE · SLOW</span></div></article>
 <article class="tile" data-tags="adventure friends"><div class="tile-art">🧗</div><div class="tile-body"><strong>Chase the thrill</strong><p>For curious minds and high-energy days.</p><span class="pill">ADVENTURE</span></div></article>
@@ -40,11 +40,11 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 <div class="feature"><div class="feature-icon">🧭</div><div><strong>Choose your travel vibe</strong><p>Tell us how you like to travel. We use your preferences to shape your experience.</p></div></div>
 <div class="feature" style="margin-top:10px"><div class="feature-icon">🤝</div><div><strong>Meet your travel group</strong><p>Get matched with people looking for a similar kind of journey.</p></div></div>
 <div class="feature" style="margin-top:10px"><div class="feature-icon">🎁</div><div><strong>Keep the destination a mystery</strong><p>The reveal is part of the adventure. The destination stays secret until reveal time.</p></div></div>
-<div class="section-head"><h2>Your journey, your choices</h2><a href="../customisation.html">CUSTOMISE ↗</a></div>
-<div class="feature"><div class="feature-icon">⚙️</div><div><strong>Personalise your trip</strong><p>Set your group, interests and travel energy before you begin.</p></div></div>
+<div class="section-head"><h2>Your journey, your choices</h2><a href="#customise" onclick="showNotice('Trip customisation will be available inside the app soon.')">CUSTOMISE ↗</a></div>
+<div class="feature" id="customise"><div class="feature-icon">⚙️</div><div><strong>Personalise your trip</strong><p>Set your group, interests and travel energy before you begin.</p></div></div>
 <div class="notice" id="notice" role="status"></div>
 </main>
-<nav class="bottom" aria-label="App navigation"><a class="active" href="index.html"><b>⌂</b>Home</a><a href="#tiles"><b>⌕</b>Explore</a><a href="../customisation.html"><b>✧</b>Customise</a><a href="../home.html"><b>♡</b>Community</a><a href="../index.html"><b>◉</b>Profile</a></nav>
+<nav class="bottom" aria-label="App navigation"><a class="active" href="#top"><b>⌂</b>Home</a><a href="#tiles"><b>⌕</b>Explore</a><a href="#customise" onclick="showNotice('Trip customisation will be available inside the app soon.')"><b>✧</b>Customise</a><a href="#community" onclick="showNotice('Community features will be available inside the app soon.')"><b>♡</b>Community</a><a href="#profile" onclick="showNotice('Your profile will be available inside the app soon.')"><b>◉</b>Profile</a></nav>
 <script>
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.tile')],empty=document.getElementById('empty');
 function filter(q=''){let visible=0;cards.forEach(c=>{const ok=(c.innerText+' '+c.dataset.tags).toLowerCase().includes(q.toLowerCase());c.style.display=ok?'':'none';if(ok)visible++});empty.style.display=visible?'none':'block'}
