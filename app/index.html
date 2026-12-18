@@ -1,149 +1,159 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#342b32"><meta name="description" content="Discover your next surprise journey with Mystery Miles.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#302630">
+<meta name="description" content="Plan a surprise group journey with Mystery Miles. Choose your travel vibe and keep the destination a secret.">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Mystery Miles — App</title>
+<title>Mystery Miles — Your next story starts somewhere</title>
 <style>
-:root{--ink:#342b32;--muted:#77727a;--pink:#eaa8bd;--paper:#f6f5f3;--white:#fff;--line:#ece9e7}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}button,input{font:inherit}button{cursor:pointer}
-.top{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;padding:14px 16px 13px;box-shadow:0 3px 15px #0002}.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:900;letter-spacing:-.8px}.brand span{color:var(--pink)}.location{font-size:11px;color:#d7cfd4;margin-top:3px}.avatar{width:37px;height:37px;border-radius:50%;border:1px solid #ffffff55;background:#51434c;color:white;font-weight:800}
-.search{display:flex;align-items:center;gap:9px;background:white;border-radius:11px;padding:0 12px;margin-top:13px;color:#817b80}.search input{border:0;outline:0;width:100%;padding:12px 0;font-size:13px;color:var(--ink)}
-main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-content:space-between;align-items:center;margin:5px 0 14px}.welcome h1{font-size:22px;letter-spacing:-.7px;margin:0}.welcome p{font-size:12px;color:var(--muted);margin:4px 0 0}
-.categories{display:flex;gap:10px;overflow:auto;padding:2px 0 15px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}.category{flex:0 0 76px;border:0;background:transparent;color:var(--ink);text-align:center;font-size:11px;font-weight:700}.cat-icon{height:55px;width:55px;border-radius:18px;background:white;display:grid;place-items:center;font-size:24px;margin:0 auto 7px;box-shadow:0 2px 8px #251b220b}
-.banner{position:relative;overflow:hidden;border-radius:19px;padding:23px;color:white;background:linear-gradient(115deg,#40323d,#775366 65%,#c38a9f);min-height:190px;display:flex;flex-direction:column;justify-content:center}.banner:after{content:"✦";position:absolute;right:20px;top:-28px;font-size:190px;color:#ffffff18}.banner small{font-size:10px;letter-spacing:2px;font-weight:800;color:#f8dce6}.banner h2{font-size:27px;line-height:1.06;letter-spacing:-1px;max-width:290px;margin:10px 0}.banner p{font-size:12px;line-height:1.5;color:#f1e8ed;max-width:260px;margin:0 0 15px}.cta{position:relative;z-index:1;align-self:flex-start;border:0;border-radius:9px;padding:11px 15px;background:var(--pink);color:#342b32;font-weight:850;font-size:12px}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 0 12px}.section-head h2{font-size:18px;letter-spacing:-.5px;margin:0}.section-head a{font-size:11px;font-weight:800;color:#9a6077;text-decoration:none}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:white;border-radius:15px;overflow:hidden;border:1px solid var(--line)}.tile-art{height:112px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#d9e0dc,#8da59c)}.tile:nth-child(2) .tile-art{background:linear-gradient(145deg,#e9d6c4,#b88c72)}.tile:nth-child(3) .tile-art{background:linear-gradient(145deg,#d5dce8,#8799b6)}.tile:nth-child(4) .tile-art{background:linear-gradient(145deg,#e8d9df,#b88fa2)}.tile-body{padding:12px}.tile-body strong{font-size:13px}.tile-body p{font-size:11px;line-height:1.45;color:var(--muted);margin:5px 0 10px}.pill{display:inline-block;background:#f8edf1;color:#925c72;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800}
-.feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;gap:13px;align-items:center}.feature-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#f8edf1;display:grid;place-items:center;font-size:23px}.feature strong{font-size:13px}.feature p{font-size:11px;color:var(--muted);line-height:1.45;margin:4px 0 0}
-.bottom{position:fixed;z-index:12;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom))}.bottom a{color:#8b858a;text-decoration:none;text-align:center;font-size:9px;font-weight:750;min-width:55px}.bottom a b{display:block;font-size:20px;margin-bottom:3px}.bottom a.active{color:#9c5d76}
-.activity-chips{display:flex;flex-wrap:wrap;gap:7px}.activity-chips span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 10px;font-size:11px;font-weight:700;color:#625761}.mission button:disabled{opacity:.7;cursor:default}.badge-status{display:inline-block;background:#f8edf1;color:#925c72;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800}.badge-status.unlocked{background:#e8f4eb;color:#34734a}.badge-progress{font-size:10px;color:var(--muted);margin-top:6px}.notice{display:none;margin-top:12px;background:#fff5e9;border:1px solid #f0dfc8;color:#6b5338;border-radius:10px;padding:11px;font-size:12px}.empty{display:none;color:var(--muted);font-size:12px;padding:14px}
-@media(min-width:700px){body{padding-bottom:0}.top{padding-left:max(16px,calc((100% - 728px)/2));padding-right:max(16px,calc((100% - 728px)/2))}.bottom{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0}}
-.screen{display:none;animation:screenIn .18s ease-out}.screen.active{display:block}@keyframes screenIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.bottom button{border:0;background:transparent;color:#8b858a;text-align:center;font-size:9px;font-weight:750;min-width:55px;padding:0 3px}.bottom button b{display:block;font-size:20px;margin-bottom:3px}.bottom button.active{color:#9c5d76}.screen-title{font-size:22px;letter-spacing:-.7px;margin:5px 0}.screen-subtitle{font-size:12px;color:var(--muted);margin:0 0 18px}.profile-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;gap:13px}.profile-avatar{width:54px;height:54px;border-radius:50%;background:#f8edf1;color:#925c72;display:grid;place-items:center;font-size:22px;font-weight:850}</style>
+:root{--ink:#302630;--muted:#817781;--paper:#f7f5f3;--white:#fff;--line:#ebe5e8;--pink:#e9a9bd;--rose:#9d6279;--green:#347452;--soft:#f8edf1;--shadow:0 12px 35px #3325300d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:86px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d68da7;outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;padding:13px 16px;box-shadow:0 4px 18px #20151e22}.toprow{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:900;letter-spacing:-.8px}.brand span{color:var(--pink)}.tagline{font-size:10px;color:#d9cbd3;margin-top:2px}.avatar{width:39px;height:39px;border-radius:50%;border:1px solid #ffffff55;background:#594653;color:#fff;font-weight:850}.wrap{max-width:760px;margin:auto;padding:17px 16px 24px}.view{display:none}.view.active{display:block;animation:enter .18s ease-out}@keyframes enter{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:850;color:var(--rose)}h1,h2,h3,p{overflow-wrap:anywhere}.page-title{font-size:25px;letter-spacing:-1px;line-height:1.12;margin:6px 0}.sub{font-size:12px;line-height:1.6;color:var(--muted);margin:5px 0 18px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:25px 22px;color:white;background:radial-gradient(circle at 90% 15%,#b78398 0,transparent 32%),linear-gradient(125deg,#332b35,#715366 65%,#9b7184);min-height:238px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;right:12px;top:-45px;font-size:190px;color:#ffffff13}.hero .eyebrow{color:#f7d8e3}.hero h1{font-size:34px;line-height:1.02;letter-spacing:-1.6px;max-width:370px;margin:10px 0}.hero p{font-size:12px;line-height:1.6;color:#f0e7ed;max-width:340px;margin:0 0 17px}.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--pink);color:#332831;font-size:12px;font-weight:850}.btn.dark{background:var(--ink);color:#fff}.btn.light{background:#f8edf1;color:#8d526b}.btn.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.small{padding:9px 12px;font-size:11px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 11px}.section-head h2{font-size:17px;letter-spacing:-.5px;margin:0}.text-btn{border:0;background:none;color:var(--rose);font-size:11px;font-weight:850;padding:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 15px #33253006}.experience{padding:0;overflow:hidden}.experience-art{height:95px;display:grid;place-items:center;font-size:38px;background:linear-gradient(140deg,#dbe4df,#a2b5a9)}.experience:nth-child(2) .experience-art{background:linear-gradient(140deg,#ead9ca,#c49b80)}.experience:nth-child(3) .experience-art{background:linear-gradient(140deg,#dce1ed,#9caac4)}.experience:nth-child(4) .experience-art{background:linear-gradient(140deg,#eadce3,#c49db0)}.experience-body{padding:12px}.experience-body strong{font-size:12px}.experience-body p{font-size:10px;color:var(--muted);line-height:1.45;margin:5px 0 9px}
+.pill{display:inline-flex;align-items:center;border-radius:30px;padding:5px 8px;background:var(--soft);color:#915a72;font-size:9px;font-weight:850}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);border-radius:30px;background:#fff;padding:9px 12px;color:#61565f;font-size:11px;font-weight:700}.chip.selected{background:#f8e9ef;border-color:#d9a2b6;color:#81465e}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.stat strong{font-size:19px;display:block;letter-spacing:-.5px}.stat span{font-size:10px;color:var(--muted)}
+.progress{height:7px;background:#eee8eb;border-radius:10px;overflow:hidden;margin-top:9px}.progress>i{height:100%;display:block;background:#c47f99;border-radius:10px;width:0}
+.mission{display:flex;align-items:center;gap:11px;margin-bottom:9px}.mission-icon{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:#f8edf1;display:grid;place-items:center;font-size:21px}.mission-copy{flex:1;min-width:0}.mission-copy strong{font-size:12px}.mission-copy p{font-size:10px;color:var(--muted);line-height:1.4;margin:4px 0 0}.mission .btn{flex:0 0 auto}
+.field{margin:13px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #e5dfe3;background:#fff;border-radius:10px;padding:12px;color:var(--ink);font-size:12px}.field textarea{min-height:80px;resize:vertical}.field small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.segment{display:flex;gap:8px;flex-wrap:wrap}.segment button{border:1px solid var(--line);background:#fff;color:#655a63;border-radius:10px;padding:10px 13px;font-size:11px;font-weight:800}.segment button.selected{background:#f8e9ef;border-color:#d9a2b6;color:#81465e}
+.member{display:grid;grid-template-columns:1.3fr 1fr auto;gap:7px;align-items:end;margin:8px 0}.member input,.member select{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:11px;background:#fff}.remove{border:0;background:#f8edf1;color:#8c536b;border-radius:9px;padding:10px;font-weight:900}
+.note{background:#fff7eb;border:1px solid #f0dfc6;border-radius:12px;padding:11px;color:#6d573d;font-size:10px;line-height:1.5;margin:12px 0}.notice{position:fixed;left:50%;bottom:94px;transform:translateX(-50%);z-index:50;display:none;width:min(92%,430px);padding:12px 15px;background:#332a33;color:#fff;border-radius:12px;font-size:12px;box-shadow:var(--shadow)}.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}
+.badge{display:flex;gap:11px;align-items:center}.badge-icon{width:46px;height:46px;display:grid;place-items:center;background:#f8edf1;border-radius:14px;font-size:23px}.badge-copy{flex:1}.badge-copy strong{font-size:12px}.badge-copy p{font-size:10px;color:var(--muted);margin:4px 0}.status{font-size:9px;font-weight:850;color:#9a697c}.status.unlocked{color:var(--green)}
+.bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.bottom button{border:0;background:transparent;color:#8b858a;text-align:center;font-size:9px;font-weight:800;min-width:54px;padding:2px}.bottom button b{display:block;font-size:19px;margin-bottom:3px}.bottom button.active{color:var(--rose)}
+.modal-backdrop{position:fixed;inset:0;background:#1e1720a8;z-index:60;display:none;align-items:flex-end;justify-content:center;padding:12px}.modal-backdrop.open{display:flex}.modal{width:min(100%,560px);max-height:90vh;overflow:auto;background:var(--paper);border-radius:20px;padding:19px;box-shadow:0 20px 70px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:19px;margin:0}.close{border:0;background:#eee5e9;border-radius:50%;width:34px;height:34px;font-size:18px}
+@media(min-width:700px){body{padding-bottom:0}.top{padding-left:max(16px,calc((100% - 728px)/2));padding-right:max(16px,calc((100% - 728px)/2))}.bottom{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0}.wrap{padding-top:22px}.modal-backdrop{align-items:center}}
+@media(max-width:380px){.bottom button{min-width:47px;font-size:8px}.bottom button b{font-size:17px}.hero h1{font-size:30px}.member{grid-template-columns:1fr 1fr auto}}
+</style>
 </head>
 <body>
-<header class="top"><div class="toprow"><div><div class="brand">mystery<span>miles.</span></div><div class="location">✦ Your next story starts somewhere</div></div><button class="avatar" aria-label="Open profile" onclick="openTab('profile')">A</button></div><label class="search">⌕ <input id="search" type="search" placeholder="Search experiences, moods, journeys..." aria-label="Search experiences"></label></header>
-<main>
-<div class="welcome"><div><h1>Your adventure game</h1><p>Every mile, moment and memory moves you forward.</p></div><span style="font-size:23px">✧</span></div>
-<nav class="categories" aria-label="Trip categories">
-<button class="category" data-filter="solo"><span class="cat-icon">🧍</span>Solo trips</button><button class="category" data-filter="friends"><span class="cat-icon">👯</span>With friends</button><button class="category" data-filter="nature"><span class="cat-icon">🌿</span>Nature</button><button class="category" data-filter="adventure"><span class="cat-icon">🏔️</span>Adventure</button><button class="category" data-filter="slow"><span class="cat-icon">🌅</span>Slow escapes</button><button class="category" data-filter="culture"><span class="cat-icon">🏛️</span>Culture</button>
-</nav>
-<section class="banner"><small>THE UNKNOWN IS CALLING</small><h2>Your destination.<br>Our little secret.</h2><p>Meet your kind of people. Choose your vibe. Let the destination surprise you.</p><button class="cta" onclick="showNotice('Journey setup will be available inside the app soon.')">Start your journey →</button></section>
-<section id="game">
-<div class="section-head"><h2>Journey progress</h2><span id="xp-total" class="pill">320 XP</span></div>
-<div class="feature"><div class="feature-icon">🧭</div><div><strong>Level 2 · Explorer</strong><p>320 XP earned · 500 XP to next level</p><div style="height:7px;background:#eee;border-radius:9px;margin-top:8px"><div id="xp-bar" style="height:7px;width:64%;background:#c17d98;border-radius:9px"></div></div></div></div>
-<div class="section-head"><h2>Your journey stats</h2></div>
-<div class="tiles">
-<div class="tile"><div class="tile-body"><strong>🛣️ <span id="distance-stat">0.0 km</span></strong><p>Total journey distance</p></div></div>
-<div class="tile"><div class="tile-body"><strong>👣 <span id="steps-stat">0</span></strong><p>Steps</p></div></div>
-<div class="tile"><div class="tile-body"><strong>📸 <span id="photo-stat">0</span></strong><p>Photo missions</p></div></div>
-<div class="tile"><div class="tile-body"><strong>🏅 <span id="mission-stat">0</span></strong><p>Missions completed</p></div></div>
+<header class="top"><div class="toprow"><div><div class="brand">mystery<span>miles.</span></div><div class="tagline">Your next story starts somewhere.</div></div><button class="avatar" id="avatarBtn" aria-label="Open profile">?</button></div></header>
+<main class="wrap">
+<section class="view active" id="homeView">
+<div class="hero"><span class="eyebrow">A JOURNEY YOU DON'T HAVE TO PLAN</span><h1>Your destination.<br>Our little secret.</h1><p>Tell us how you love to travel. Find your kind of people. Leave the destination reveal to us.</p><button class="btn" id="startBtn">Build my journey →</button></div>
+<div class="section-head"><h2>Find your kind of escape</h2><span class="pill">EXPLORE</span></div>
+<div class="grid" id="experienceGrid">
+<article class="card experience" data-tags="nature slow"><div class="experience-art">🌿</div><div class="experience-body"><strong>Slow escapes</strong><p>Unhurried days, fresh air and room to reset.</p><button class="text-btn choose-tag" data-tag="Slow travel">Explore →</button></div></article>
+<article class="card experience" data-tags="adventure nature"><div class="experience-art">⛰️</div><div class="experience-body"><strong>Wild adventures</strong><p>Trails, views and a little challenge.</p><button class="text-btn choose-tag" data-tag="Adventure">Explore →</button></div></article>
+<article class="card experience" data-tags="culture food"><div class="experience-art">🏛️</div><div class="experience-body"><strong>Culture & stories</strong><p>Local places, traditions and new perspectives.</p><button class="text-btn choose-tag" data-tag="Culture">Explore →</button></div></article>
+<article class="card experience" data-tags="friends solo"><div class="experience-art">🤝</div><div class="experience-body"><strong>People & memories</strong><p>Meet travellers who share your kind of energy.</p><button class="text-btn choose-tag" data-tag="Meeting people">Explore →</button></div></article>
 </div>
-<div class="section-head"><h2>Adventure missions</h2></div>
-<div id="missions" style="display:grid;gap:9px">
-<div class="feature mission" data-kind="walk" data-xp="40"><div class="feature-icon">🚶</div><div style="flex:1"><strong>Walking trail</strong><p>Explore a place on foot · +40 XP</p></div><button class="cta">Complete</button></div>
-<div class="feature mission" data-kind="photo" data-xp="30"><div class="feature-icon">📸</div><div style="flex:1"><strong>Photo challenge</strong><p>Capture a memorable moment · +30 XP</p></div><button class="cta">Complete</button></div>
-<div class="feature mission" data-kind="mountain" data-xp="55"><div class="feature-icon">⛰️</div><div style="flex:1"><strong>Mountain hike</strong><p>Take on a mountain trail · +55 XP</p></div><button class="cta">Complete</button></div>
-</div><div class="section-head"><h2>Activities you can collect</h2></div>
-<div class="activity-chips"><span>🥾 Hiking</span><span>📷 Photography</span><span>🚴 Cycling</span><span>🧗 Adventure</span><span>🍜 Food trails</span><span>🎨 Art</span><span>🐦 Birdwatching</span><span>🏖️ Beach</span><span>🧘 Relaxation</span><span>🎶 Music</span><span>🛍️ Shopping</span><span>🌌 Stargazing</span><span>🏕️ Camping</span><span>🚣 Water sports</span></div>
-<div class="section-head"><h2>Log your distance</h2></div>
-<div class="feature"><div style="flex:1"><strong>Add journey distance</strong><p>Enter distance travelled to update your stats.</p><input id="distance-input" type="number" min="0.1" step="0.1" placeholder="Distance in km" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin-top:8px"></div><button class="cta" id="log-distance">Add</button></div>
-<p style="font-size:10px;color:var(--muted);line-height:1.5">Prototype note: distance is entered manually and stats are saved on this device. Automatic GPS, step counting and photo verification require permission and further integration.</p>
-</section>
-<script>
-const saved=JSON.parse(localStorage.getItem('mm-game')||'{}');
-const state={xp:320,distance:0,steps:0,photos:0,missions:0,counts:{},...saved};
-state.counts=state.counts||{};
-function save(){localStorage.setItem('mm-game',JSON.stringify(state));}
-function setBadge(key,current,target,label){const unlocked=current>=target;const status=document.getElementById('badge-'+key);const progress=document.getElementById('progress-'+key);status.textContent=unlocked?'UNLOCKED':'LOCKED';status.classList.toggle('unlocked',unlocked);progress.textContent=unlocked?'Badge earned!':current+' / '+target+' '+label;}
-function render(){
- document.getElementById('xp-total').textContent=state.xp+' XP';
- document.getElementById('distance-stat').textContent=state.distance.toFixed(1)+' km';
- document.getElementById('steps-stat').textContent=(state.steps||0).toLocaleString();
- document.getElementById('photo-stat').textContent=state.photos;
- document.getElementById('mission-stat').textContent=state.missions;
- document.getElementById('xp-bar').style.width=(state.xp%500)/5+'%';
- document.querySelectorAll('.mission').forEach(m=>{const count=state.counts[m.dataset.kind]||0;const b=m.querySelector('button');b.textContent=count?'Log again ('+count+')':'Complete';b.disabled=false;});
- setBadge('trail',state.counts.walk||0,1,'walks');
- setBadge('photo',state.photos,5,'photos');
-
- setBadge('miles',state.distance,25,'km');
-}
-document.querySelectorAll('.mission button').forEach(btn=>btn.addEventListener('click',()=>{
- const m=btn.closest('.mission'),k=m.dataset.kind;
- state.counts[k]=(state.counts[k]||0)+1;
- state.xp+=Number(m.dataset.xp);state.missions++;
- if(k==='walk')state.steps=(state.steps||0)+2500;
- if(k==='photo')state.photos++;
-
- save();render();
-}));
-document.getElementById('log-distance').addEventListener('click',()=>{
- const input=document.getElementById('distance-input'),n=Number(input.value);
- if(!Number.isFinite(n)||n<=0||n>500){showNotice('Enter a distance between 0.1 and 500 km.');return;}
- state.distance=Number((state.distance+n).toFixed(1));state.xp+=Math.round(n*5);
- save();input.value='';render();showNotice('Distance added and badge progress updated.');
-});
-document.addEventListener('DOMContentLoaded',render,{once:true});
-</script>
 <div class="section-head"><h2>How Mystery Miles works</h2></div>
-<div class="feature"><div class="feature-icon">🧭</div><div><strong>Choose your travel vibe</strong><p>Tell us how you like to travel. We use your preferences to shape your experience.</p></div></div>
-<div class="feature" style="margin-top:10px"><div class="feature-icon">🤝</div><div><strong>Meet your travel group</strong><p>Get matched with people looking for a similar kind of journey.</p></div></div>
-<div class="feature" style="margin-top:10px"><div class="feature-icon">🎁</div><div><strong>Keep the destination a mystery</strong><p>The reveal is part of the adventure. The destination stays secret until reveal time.</p></div></div>
-<div class="section-head"><h2>Your journey, your choices</h2><a href="#customise" onclick="showNotice('Trip customisation will be available inside the app soon.')">CUSTOMISE ↗</a></div>
-<div class="feature" id="customise"><div class="feature-icon">⚙️</div><div><strong>Personalise your trip</strong><p>Set your group, interests and travel energy before you begin.</p></div></div>
-<div class="section-head" id="badges"><h2>Your badges</h2><span class="pill">COLLECTION</span></div>
-<div class="tiles">
-<article class="tile badge-card" data-badge="trail"><div class="tile-art">🥾</div><div class="tile-body"><strong>Trail Starter</strong><p>Complete your first walking mission.</p><span class="badge-status" id="badge-trail">LOCKED</span><div class="badge-progress" id="progress-trail">0 / 1 walks</div></div></article>
-<article class="tile badge-card" data-badge="photo"><div class="tile-art">📸</div><div class="tile-body"><strong>Memory Maker</strong><p>Complete 5 photo missions.</p><span class="badge-status" id="badge-photo">LOCKED</span><div class="badge-progress" id="progress-photo">0 / 5 photos</div></div></article>
+<div class="card" style="margin-bottom:9px"><div class="badge"><div class="badge-icon">✧</div><div class="badge-copy"><strong>1. Tell us your travel style</strong><p>Share your group, interests and comfort preferences.</p></div></div></div>
+<div class="card" style="margin-bottom:9px"><div class="badge"><div class="badge-icon">🤝</div><div class="badge-copy"><strong>2. Prepare to meet your group</strong><p>Your preferences help shape a compatible travel experience.</p></div></div></div>
+<div class="card"><div class="badge"><div class="badge-icon">🎁</div><div class="badge-copy"><strong>3. Keep the destination a mystery</strong><p>The reveal is the surprise at the heart of the journey.</p></div></div></div>
+<div class="note">Prototype: this app currently saves your setup on this device. Traveller matching, bookings, live group chat and destination reveal are not connected yet.</div>
+</section>
 
-<article class="tile badge-card" data-badge="miles"><div class="tile-art">🧭</div><div class="tile-body"><strong>Miles Explorer</strong><p>Travel 25 km on your journeys.</p><span class="badge-status" id="badge-miles">LOCKED</span><div class="badge-progress" id="progress-miles">0 / 25 km</div></div></article>
+<section class="view" id="journeyView">
+<span class="eyebrow">YOUR TRAVEL SPACE</span><h1 class="page-title">Journey dashboard</h1><p class="sub" id="journeyGreeting">Your journey details and progress will appear here.</p>
+<div class="card" id="journeyStatus"><div class="eyebrow">JOURNEY STATUS</div><h2 style="font-size:19px;margin:7px 0">Not set up yet</h2><p class="sub" style="margin:0 0 12px">Build your travel profile to get started.</p><button class="btn" id="journeySetupBtn">Set up journey →</button></div>
+<div id="journeyContent" hidden>
+<div class="section-head"><h2>Journey progress</h2><span class="pill" id="xpTotal">0 XP</span></div>
+<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><strong id="levelName">Level 1 · New traveller</strong><span class="pill" id="levelProgress">0 / 500 XP</span></div><div class="progress"><i id="xpBar"></i></div></div>
+<div class="section-head"><h2>Your stats</h2></div><div class="stat-grid">
+<div class="stat"><strong id="distanceStat">0 km</strong><span>Distance logged</span></div><div class="stat"><strong id="stepsStat">0</strong><span>Steps self-reported</span></div><div class="stat"><strong id="photoStat">0</strong><span>Photo missions</span></div><div class="stat"><strong id="missionStat">0</strong><span>Missions logged</span></div></div>
+<div class="section-head"><h2>Small moments, earned XP</h2><span class="pill">MISSIONS</span></div>
+<div class="card mission"><div class="mission-icon">🚶</div><div class="mission-copy"><strong>Walking trail · +40 XP</strong><p>Log a walk you completed. This is self-reported, not GPS verified.</p></div><button class="btn small log-mission" data-kind="walk">Log walk</button></div>
+<div class="card mission"><div class="mission-icon">📸</div><div class="mission-copy"><strong>Photo memory · +30 XP</strong><p>Choose a photo from your device to record a memory.</p></div><button class="btn small log-mission" data-kind="photo">Add photo</button></div>
+<div class="card mission"><div class="mission-icon">⛰️</div><div class="mission-copy"><strong>Mountain hike · +55 XP</strong><p>Log a hike you actually completed. Use your judgement and stay safe.</p></div><button class="btn small log-mission" data-kind="mountain">Log hike</button></div>
+<div class="section-head"><h2>Record your activity</h2></div>
+<div class="card"><div class="field"><label for="distanceInput">Distance travelled (km)</label><input id="distanceInput" type="number" min="0.1" max="500" step="0.1" placeholder="e.g. 3.5"></div><button class="btn dark" id="addDistance">Save distance</button><hr style="border:0;border-top:1px solid var(--line);margin:17px 0"><div class="field"><label for="stepsInput">Steps (optional manual entry)</label><input id="stepsInput" type="number" min="1" max="100000" step="1" placeholder="Enter a step count"></div><button class="btn outline" id="addSteps">Save steps</button></div>
+<p class="sub" style="font-size:10px;margin-top:12px">Activity is stored locally on this device. Steps are not read automatically from your phone. XP is a prototype reward and is not proof of activity.</p>
 </div>
-<div class="notice" id="notice" role="status"></div>
+</section>
+
+<section class="view" id="customiseView">
+<span class="eyebrow">MAKE IT YOURS</span><h1 class="page-title">Build your travel profile</h1><p class="sub">Set the details that help shape your Mystery Miles experience. You can come back and edit these anytime.</p>
+<form id="profileForm">
+<div class="card">
+<div class="section-head" style="margin-top:0"><h2>About you</h2><span class="pill">01</span></div>
+<div class="row"><div class="field"><label for="name">Your name</label><input id="name" maxlength="50" required placeholder="What should we call you?"></div><div class="field"><label for="age">Age</label><input id="age" type="number" min="18" max="100" required placeholder="18+"></div></div>
+<div class="field"><label>Gender preference for group</label><div class="segment" id="genderSegment"><button type="button" data-value="Female">Female</button><button type="button" data-value="Male">Male</button><button type="button" data-value="Mix">Mix</button></div><small>This is your preferred group mix, not a public profile label.</small></div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="section-head" style="margin-top:0"><h2>Who are you travelling with?</h2><span class="pill">02</span></div>
+<div class="segment" id="groupSegment"><button type="button" data-value="Solo">Solo</button><button type="button" data-value="Couple">Couple</button><button type="button" data-value="Friends">Friends</button></div>
+<div id="membersArea" style="margin-top:13px"></div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="section-head" style="margin-top:0"><h2>Your travel vibe</h2><span class="pill">03</span></div>
+<p class="sub" style="margin-bottom:10px">Choose as many interests as you like.</p>
+<div class="chips" id="interestChips">
+<button type="button" class="chip" data-value="Nature">🌿 Nature</button><button type="button" class="chip" data-value="Adventure">⛰️ Adventure</button><button type="button" class="chip" data-value="Food">🍜 Food</button><button type="button" class="chip" data-value="Culture">🏛️ Culture</button><button type="button" class="chip" data-value="Photography">📷 Photography</button><button type="button" class="chip" data-value="Relaxation">🧘 Relaxation</button><button type="button" class="chip" data-value="Nightlife">🎶 Nightlife</button><button type="button" class="chip" data-value="Wildlife">🐦 Wildlife</button><button type="button" class="chip" data-value="Beach">🏖️ Beach</button><button type="button" class="chip" data-value="Camping">🏕️ Camping</button><button type="button" class="chip" data-value="Shopping">🛍️ Shopping</button><button type="button" class="chip" data-value="Meeting people">🤝 Meeting people</button>
+</div>
+<div class="field"><label>Group energy</label><div class="segment" id="energySegment"><button type="button" data-value="Calm">Calm</button><button type="button" data-value="Balanced">Balanced</button><button type="button" data-value="High-energy">High-energy</button></div></div>
+<div class="field"><label for="vibeNotes">Anything else about your travel style? (optional)</label><textarea id="vibeNotes" maxlength="500" placeholder="For example: I prefer relaxed mornings and scenic places."></textarea></div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="section-head" style="margin-top:0"><h2>Comfort & travel needs</h2><span class="pill">04</span></div>
+<div class="field"><label for="limitations">Anything we should consider for your comfort or accessibility?</label><textarea id="limitations" maxlength="500" placeholder="Share mobility, food, accessibility or other travel requirements. Avoid sharing sensitive medical details."></textarea><small>Only share what is necessary to plan a comfortable trip.</small></div>
+</div>
+<div style="display:flex;gap:9px;margin-top:15px"><button class="btn dark" type="submit" style="flex:1">Save my profile</button><button class="btn outline" type="button" id="cancelEdit">Cancel</button></div>
+</form>
+</section>
+
+<section class="view" id="badgesView">
+<span class="eyebrow">MILESTONES</span><h1 class="page-title">Your collection</h1><p class="sub">Badges are based on activity you record in this prototype.</p>
+<div id="badgeList" style="display:grid;gap:10px"></div>
+</section>
+
+<section class="view" id="profileView">
+<span class="eyebrow">YOUR SPACE</span><h1 class="page-title">Profile</h1><p class="sub">Your saved travel details on this device.</p>
+<div class="card"><div class="badge"><div class="profile-avatar badge-icon" id="profileInitial">?</div><div class="badge-copy"><strong id="profileName">Traveller</strong><p id="profileSummary">Your profile hasn't been set up yet.</p></div></div><button class="btn dark" id="editProfile" style="width:100%;margin-top:15px">Edit travel profile</button></div>
+<div class="section-head"><h2>Your preferences</h2></div><div class="card" id="preferenceSummary"><p class="sub" style="margin:0">Save your profile to see your preferences here.</p></div>
+<div class="section-head"><h2>About this prototype</h2></div><div class="card"><p class="sub" style="margin:0">Your profile and activity are stored in this browser on this device. There is no account login, cloud backup, traveller matching, booking, group chat or live destination reveal connected yet.</p></div>
+</section>
+</main>
+<nav class="bottom" aria-label="Main navigation">
+<button class="active" data-view="homeView"><b>⌂</b>Home</button><button data-view="journeyView"><b>✧</b>Journey</button><button data-view="customiseView"><b>⚙</b>Customise</button><button data-view="badgesView"><b>🏅</b>Badges</button><button data-view="profileView"><b>◉</b>Profile</button>
+</nav>
+<div class="notice" id="notice" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoTitle"><div class="modal"><div class="modal-head"><h2 id="photoTitle">Add a photo memory</h2><button class="close" id="closePhoto" aria-label="Close">×</button></div><p class="sub">Choose a photo to record this mission. The image is not uploaded; only the completion count is saved.</p><div class="field"><label for="photoFile">Choose image</label><input id="photoFile" type="file" accept="image/*"></div><button class="btn dark" id="savePhoto" style="width:100%">Record photo mission</button></div></div>
 <script>
-(function(){
- const main=document.querySelector('main');
- const original=[...main.children];
- const findHeading=(text)=>original.find(el=>el.querySelector&&el.querySelector('h2')?.textContent.trim()===text);
- const welcome=original.find(el=>el.classList?.contains('welcome'));
- const categories=original.find(el=>el.classList?.contains('categories'));
- const banner=original.find(el=>el.classList?.contains('banner'));
- const game=original.find(el=>el.id==='game');
- const gameLogic=original.find(el=>el.tagName==='SCRIPT');
- const howHead=findHeading('How Mystery Miles works');
- const choicesHead=findHeading('Your journey, your choices');
- const badgesHead=original.find(el=>el.id==='badges');
- const badgeGrid=original.find(el=>el.querySelector?.('.badge-card'));
- const customiseCard=original.find(el=>el.id==='customise');
- const howIndex=original.indexOf(howHead);
- const howCards=howHead?original.slice(howIndex+1,howIndex+4):[];
- const home=document.createElement('section'),gameView=document.createElement('section'),customise=document.createElement('section'),badges=document.createElement('section'),profile=document.createElement('section');
- [[home,'home'],[gameView,'game'],[customise,'customise'],[badges,'badges'],[profile,'profile']].forEach(([el,id])=>{el.className='screen';el.dataset.screen=id;});
- home.classList.add('active');
- [welcome,categories,banner,howHead,...howCards].filter(Boolean).forEach(el=>home.appendChild(el));
- if(game)gameView.appendChild(game);
- if(choicesHead)customise.appendChild(choicesHead);
- if(customiseCard)customise.appendChild(customiseCard);
- if(badgesHead)badges.appendChild(badgesHead);
- if(badgeGrid)badges.appendChild(badgeGrid);
- profile.innerHTML='<h1 class="screen-title">Your profile</h1><p class="screen-subtitle">Your Mystery Miles account and preferences.</p><div class="profile-card"><div class="profile-avatar">A</div><div><strong>Traveller</strong><p style="margin:4px 0 0;color:var(--muted);font-size:11px">Profile setup will be available when accounts are connected.</p></div></div><div class="section-head"><h2>Account settings</h2></div><div class="feature"><div class="feature-icon">🔒</div><div><strong>Privacy & account</strong><p>Account management is not connected in this prototype yet.</p></div></div>';
- [home,gameView,customise,badges,profile].forEach(el=>main.appendChild(el));
- if(gameLogic)main.appendChild(gameLogic);
- const notice=original.find(el=>el.classList?.contains('notice'));
- if(notice)main.appendChild(notice);
- window.openTab=function(id){
-  const target=main.querySelector('[data-screen="'+id+'"]');if(!target)return;
-  main.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el===target));
-  document.querySelectorAll('.bottom [data-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===id));
-  window.scrollTo({top:0,behavior:'instant'});
- };
- document.querySelectorAll('.bottom [data-tab]').forEach(btn=>btn.addEventListener('click',()=>openTab(btn.dataset.tab)));
+(()=>{
+'use strict';
+const KEY='mystery-miles-app-v4';
+const defaults={profile:null,activity:{xp:0,distance:0,steps:0,photos:0,missions:0,counts:{}}};
+function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return structuredClone(defaults);const data=JSON.parse(raw);return{...structuredClone(defaults),...data,activity:{...defaults.activity,...(data.activity||{}),counts:{...(data.activity?.counts||{})}}};}catch(e){return structuredClone(defaults);}}
+let state=load(),selectedPhotoKind=null,noticeTimer=null;
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(e){notify('Could not save. Your browser storage may be full or disabled.');return false;}}
+function notify(msg){const n=$('notice');n.textContent=msg;n.style.display='block';clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.style.display='none',3200);}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='journeyView')renderJourney();if(id==='badgesView')renderBadges();if(id==='profileView')renderProfile();}
+document.querySelectorAll('.bottom button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('avatarBtn').addEventListener('click',()=>showView('profileView'));
+$('startBtn').addEventListener('click',()=>{populateForm();showView('customiseView');});
+$('journeySetupBtn').addEventListener('click',()=>{populateForm();showView('customiseView');});
+$('editProfile').addEventListener('click',()=>{populateForm();showView('customiseView');});
+$('cancelEdit').addEventListener('click',()=>showView(state.profile?'profileView':'homeView'));
+function selectSegment(id,value){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('selected',b.dataset.value===value));}
+function segmentValue(id){return document.querySelector('#'+id+' button.selected')?.dataset.value||'';}
+['genderSegment','groupSegment','energySegment'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(b)selectSegment(id,b.dataset.value);if(id==='groupSegment')renderMembers();}));
+$('interestChips').addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(b)b.classList.toggle('selected');});
+function renderMembers(existing=[]){const group=segmentValue('groupSegment');const area=$('membersArea');area.innerHTML='';if(group==='Solo')return;const min=group==='Couple'?1:2;const max=group==='Couple'?1:9;const list=existing.length?existing:Array.from({length:min},()=>({name:'',role:''}));list.slice(0,max).forEach((m,i)=>{const row=document.createElement('div');row.className='member';row.innerHTML='<div><label style="display:block;font-size:10px;font-weight:800;margin-bottom:5px">Traveller '+(i+2)+'</label><input maxlength="50" placeholder="Name (optional)" value=""></div><div><label style="display:block;font-size:10px;font-weight:800;margin-bottom:5px">Role</label><select><option value="Adult">Adult</option><option value="Child">Child</option></select></div><button type="button" class="remove" aria-label="Remove traveller">×</button>';row.querySelector('input').value=m.name||'';row.querySelector('select').value=m.role||'Adult';row.querySelector('.remove').addEventListener('click',()=>{if(group==='Couple'){notify('Couple setup includes one additional traveller.');return;}row.remove();renumberMembers();});area.appendChild(row);});if(group==='Friends'){const add=document.createElement('button');add.type='button';add.className='btn light small';add.textContent='+ Add traveller';add.addEventListener('click',()=>{const rows=[...area.querySelectorAll('.member')];if(rows.length>=max){notify('You can add up to 10 travellers in this group.');return;}const vals=rows.map(r=>({name:r.querySelector('input').value,role:r.querySelector('select').value}));vals.push({name:'',role:'Adult'});renderMembers(vals);});area.appendChild(add);}}
+function renumberMembers(){[...$('membersArea').querySelectorAll('.member')].forEach((r,i)=>r.querySelector('label').textContent='Traveller '+(i+2));}
+function populateForm(){const p=state.profile||{};$('name').value=p.name||'';$('age').value=p.age||'';selectSegment('genderSegment',p.gender||'');selectSegment('groupSegment',p.group||'');selectSegment('energySegment',p.energy||'');$('vibeNotes').value=p.vibeNotes||'';$('limitations').value=p.limitations||'';document.querySelectorAll('#interestChips button').forEach(b=>b.classList.toggle('selected',(p.interests||[]).includes(b.dataset.value)));renderMembers(p.members||[]);}
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim(),age=Number($('age').value),gender=segmentValue('genderSegment'),group=segmentValue('groupSegment'),energy=segmentValue('energySegment');if(!name||age<18||age>100||!Number.isInteger(age)){notify('Enter your name and a valid age between 18 and 100.');return;}if(!gender||!group||!energy){notify('Choose your group preference, travel group and group energy.');return;}const members=[...$('membersArea').querySelectorAll('.member')].map(r=>({name:r.querySelector('input').value.trim(),role:r.querySelector('select').value}));if(group==='Couple'&&members.length!==1){notify('Couple setup needs one additional traveller.');return;}if(group==='Friends'&&members.length<2){notify('Friends setup needs at least two additional travellers.');return;}state.profile={name,age,gender,group,energy,members,interests:[...document.querySelectorAll('#interestChips button.selected')].map(b=>b.dataset.value),vibeNotes:$('vibeNotes').value.trim(),limitations:$('limitations').value.trim(),updatedAt:new Date().toISOString()};if(save()){renderProfile();renderJourney();showView('journeyView');notify('Your travel profile has been saved on this device.');}});
+function renderJourney(){const p=state.profile,content=$('journeyContent'),status=$('journeyStatus');if(!p){content.hidden=true;status.hidden=false;$('journeyGreeting').textContent='Your journey details and progress will appear here.';return;}content.hidden=false;status.hidden=true;$('journeyGreeting').textContent='A space for '+p.name+'’s travel plans and recorded moments.';const a=state.activity,xp=a.xp||0,level=Math.floor(xp/500)+1,progress=xp%500;$('xpTotal').textContent=xp+' XP';$('levelName').textContent='Level '+level+' · '+(level===1?'New traveller':level<4?'Explorer':'Wayfinder');$('levelProgress').textContent=progress+' / 500 XP';$('xpBar').style.width=(progress/5)+'%';$('distanceStat').textContent=(Number(a.distance)||0).toFixed(1)+' km';$('stepsStat').textContent=(Number(a.steps)||0).toLocaleString();$('photoStat').textContent=a.photos||0;$('missionStat').textContent=a.missions||0;}
+function renderBadges(){const a=state.activity,items=[['🥾','Trail Starter','Log your first walking trail.',a.counts.walk||0,1,'walks'],['📸','Memory Maker','Record five photo memories.',a.photos||0,5,'photos'],['🧭','Miles Explorer','Log 25 km of travel distance.',a.distance||0,25,'km'],['⛰️','Hill Seeker','Log three mountain hikes.',a.counts.mountain||0,3,'hikes']];$('badgeList').innerHTML='';items.forEach(([icon,title,desc,current,target,unit])=>{const unlocked=current>=target;const card=document.createElement('div');card.className='card badge';const value=unit==='km'?Number(current).toFixed(1):current;card.innerHTML='<div class="badge-icon">'+icon+'</div><div class="badge-copy"><strong>'+title+'</strong><p>'+desc+'</p><div class="progress"><i style="width:'+Math.min(100,current/target*100)+'%"></i></div><p>'+value+' / '+target+' '+unit+'</p></div><span class="status '+(unlocked?'unlocked':'')+'">'+(unlocked?'UNLOCKED':'LOCKED')+'</span>';$('badgeList').appendChild(card);});}
+function renderProfile(){const p=state.profile;if(!p){$('profileName').textContent='Traveller';$('profileSummary').textContent='Your profile hasn’t been set up yet.';$('profileInitial').textContent='?';$('preferenceSummary').innerHTML='<p class="sub" style="margin:0">Save your profile to see your preferences here.</p>';return;}$('profileName').textContent=p.name;$('profileSummary').textContent=p.age+' · '+p.group+' · '+p.gender+' group preference';$('profileInitial').textContent=p.name.charAt(0).toUpperCase();const entries=[['Group',p.group],['Group energy',p.energy],['Interests',(p.interests||[]).join(', ')||'Not selected'],['Other preferences',p.vibeNotes||'None added'],['Comfort notes',p.limitations||'None added']];$('preferenceSummary').innerHTML=entries.map(([k,v])=>'<div style="padding:9px 0;border-bottom:1px solid var(--line)"><strong style="font-size:11px">'+k+'</strong><p style="font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.5"></p></div>').join('');[...$('preferenceSummary').querySelectorAll('p')].forEach((el,i)=>el.textContent=entries[i][1]);}
+function addMission(kind){const labels={walk:['Walking trail',40],photo:['Photo memory',30],mountain:['Mountain hike',55]},item=labels[kind];if(!item)return;if(kind==='photo'){selectedPhotoKind=kind;$('photoFile').value='';$('photoModal').classList.add('open');return;}if(!confirm('Record "'+item[0]+'" as completed? This is a self-reported activity.'))return;state.activity.counts[kind]=(state.activity.counts[kind]||0)+1;state.activity.missions++;state.activity.xp+=item[1];if(save()){renderJourney();renderBadges();notify(item[0]+' recorded. +'+item[1]+' XP.');}}
+document.querySelectorAll('.log-mission').forEach(b=>b.addEventListener('click',()=>addMission(b.dataset.kind)));
+$('closePhoto').addEventListener('click',()=>$('photoModal').classList.remove('open'));
+$('photoModal').addEventListener('click',e=>{if(e.target===$('photoModal'))$('photoModal').classList.remove('open');});
+$('savePhoto').addEventListener('click',()=>{const file=$('photoFile').files?.[0];if(!file){notify('Choose a photo first.');return;}if(!file.type.startsWith('image/')){notify('Please choose an image file.');return;}if(file.size>12*1024*1024){notify('Choose an image smaller than 12 MB.');return;}if(!confirm('Record this photo as a completed memory mission? The photo itself will not be uploaded or saved.'))return;state.activity.photos++;state.activity.missions++;state.activity.xp+=30;state.activity.counts.photo=(state.activity.counts.photo||0)+1;if(save()){renderJourney();renderBadges();$('photoModal').classList.remove('open');notify('Photo mission recorded. +30 XP.');}});
+$('addDistance').addEventListener('click',()=>{const n=Number($('distanceInput').value);if(!Number.isFinite(n)||n<0.1||n>500){notify('Enter a distance between 0.1 and 500 km.');return;}state.activity.distance=Number(((state.activity.distance||0)+n).toFixed(1));state.activity.xp+=Math.round(n*5);if(save()){$('distanceInput').value='';renderJourney();renderBadges();notify('Distance saved. +'+Math.round(n*5)+' XP.');}});
+$('addSteps').addEventListener('click',()=>{const n=Number($('stepsInput').value);if(!Number.isInteger(n)||n<1||n>100000){notify('Enter a whole number between 1 and 100,000.');return;}state.activity.steps=(state.activity.steps||0)+n;if(save()){$('stepsInput').value='';renderJourney();notify('Manually entered steps saved.');}});
+document.querySelectorAll('.choose-tag').forEach(b=>b.addEventListener('click',()=>{populateForm();showView('customiseView');const match=[...document.querySelectorAll('#interestChips button')].find(x=>x.dataset.value===b.dataset.tag);if(match)match.classList.add('selected');notify('Added '+b.dataset.tag+' to your interests. Save your profile to keep it.');}));
+$('avatarBtn').textContent=state.profile?.name?.charAt(0).toUpperCase()||'?';
+renderProfile();renderJourney();renderBadges();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
 </script>
-</main>
-<nav class="bottom" aria-label="App navigation"><button class="active" type="button" data-tab="home"><b>⌂</b>Home</button><button type="button" data-tab="game"><b>🎮</b>Game</button><button type="button" data-tab="customise"><b>✧</b>Customise</button><button type="button" data-tab="badges"><b>🏅</b>Badges</button><button type="button" data-tab="profile"><b>◉</b>Profile</button></nav>
-<script>
-function showNotice(msg){const n=document.getElementById('notice');n.textContent=msg;n.style.display='block';setTimeout(()=>n.style.display='none',3500)}
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-</script>
-</body></html>
+</body>
+</html>
