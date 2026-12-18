@@ -84,7 +84,7 @@ document.getElementById('log-distance').addEventListener('click',()=>{
  state.distance=Number((state.distance+n).toFixed(1));state.xp+=Math.round(n*5);
  save();input.value='';render();showNotice('Distance added and badge progress updated.');
 });
-render();
+document.addEventListener('DOMContentLoaded',render,{once:true});
 </script>
 <div class="section-head"><h2>How Mystery Miles works</h2></div>
 <div class="feature"><div class="feature-icon">🧭</div><div><strong>Choose your travel vibe</strong><p>Tell us how you like to travel. We use your preferences to shape your experience.</p></div></div>
