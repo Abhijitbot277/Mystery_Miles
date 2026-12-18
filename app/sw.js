@@ -1,4 +1,4 @@
-const CACHE='mystery-miles-app-v3';
+const CACHE='mystery-miles-app-v4';
 const FILES=['./','./index.html','./manifest.webmanifest'];
 
 self.addEventListener('install',event=>{
