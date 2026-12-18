@@ -19,10 +19,10 @@ main{max-width:760px;margin:auto;padding:16px}.welcome{display:flex;justify-cont
 .bottom{position:fixed;z-index:12;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom))}.bottom a{color:#8b858a;text-decoration:none;text-align:center;font-size:9px;font-weight:750;min-width:55px}.bottom a b{display:block;font-size:20px;margin-bottom:3px}.bottom a.active{color:#9c5d76}
 .activity-chips{display:flex;flex-wrap:wrap;gap:7px}.activity-chips span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 10px;font-size:11px;font-weight:700;color:#625761}.mission button:disabled{opacity:.7;cursor:default}.badge-status{display:inline-block;background:#f8edf1;color:#925c72;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800}.badge-status.unlocked{background:#e8f4eb;color:#34734a}.badge-progress{font-size:10px;color:var(--muted);margin-top:6px}.notice{display:none;margin-top:12px;background:#fff5e9;border:1px solid #f0dfc8;color:#6b5338;border-radius:10px;padding:11px;font-size:12px}.empty{display:none;color:var(--muted);font-size:12px;padding:14px}
 @media(min-width:700px){body{padding-bottom:0}.top{padding-left:max(16px,calc((100% - 728px)/2));padding-right:max(16px,calc((100% - 728px)/2))}.bottom{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0}}
-</style>
+.screen{display:none;animation:screenIn .18s ease-out}.screen.active{display:block}@keyframes screenIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.bottom button{border:0;background:transparent;color:#8b858a;text-align:center;font-size:9px;font-weight:750;min-width:55px;padding:0 3px}.bottom button b{display:block;font-size:20px;margin-bottom:3px}.bottom button.active{color:#9c5d76}.screen-title{font-size:22px;letter-spacing:-.7px;margin:5px 0}.screen-subtitle{font-size:12px;color:var(--muted);margin:0 0 18px}.profile-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;gap:13px}.profile-avatar{width:54px;height:54px;border-radius:50%;background:#f8edf1;color:#925c72;display:grid;place-items:center;font-size:22px;font-weight:850}</style>
 </head>
 <body>
-<header class="top"><div class="toprow"><div><div class="brand">mystery<span>miles.</span></div><div class="location">✦ Your next story starts somewhere</div></div><button class="avatar" aria-label="Profile" onclick="showNotice('Profile and account features are coming next.')">A</button></div><label class="search">⌕ <input id="search" type="search" placeholder="Search experiences, moods, journeys..." aria-label="Search experiences"></label></header>
+<header class="top"><div class="toprow"><div><div class="brand">mystery<span>miles.</span></div><div class="location">✦ Your next story starts somewhere</div></div><button class="avatar" aria-label="Open profile" onclick="openTab('profile')">A</button></div><label class="search">⌕ <input id="search" type="search" placeholder="Search experiences, moods, journeys..." aria-label="Search experiences"></label></header>
 <main>
 <div class="welcome"><div><h1>Your adventure game</h1><p>Every mile, moment and memory moves you forward.</p></div><span style="font-size:23px">✧</span></div>
 <nav class="categories" aria-label="Trip categories">
@@ -85,7 +85,7 @@ document.getElementById('log-distance').addEventListener('click',()=>{
  save();input.value='';render();showNotice('Distance added and badge progress updated.');
 });
 render();
-</script>>
+</script>
 <div class="section-head"><h2>How Mystery Miles works</h2></div>
 <div class="feature"><div class="feature-icon">🧭</div><div><strong>Choose your travel vibe</strong><p>Tell us how you like to travel. We use your preferences to shape your experience.</p></div></div>
 <div class="feature" style="margin-top:10px"><div class="feature-icon">🤝</div><div><strong>Meet your travel group</strong><p>Get matched with people looking for a similar kind of journey.</p></div></div>
@@ -100,8 +100,48 @@ render();
 <article class="tile badge-card" data-badge="miles"><div class="tile-art">🧭</div><div class="tile-body"><strong>Miles Explorer</strong><p>Travel 25 km on your journeys.</p><span class="badge-status" id="badge-miles">LOCKED</span><div class="badge-progress" id="progress-miles">0 / 25 km</div></div></article>
 </div>
 <div class="notice" id="notice" role="status"></div>
+<script>
+(function(){
+ const main=document.querySelector('main');
+ const original=[...main.children];
+ const findHeading=(text)=>original.find(el=>el.querySelector&&el.querySelector('h2')?.textContent.trim()===text);
+ const welcome=original.find(el=>el.classList?.contains('welcome'));
+ const categories=original.find(el=>el.classList?.contains('categories'));
+ const banner=original.find(el=>el.classList?.contains('banner'));
+ const game=original.find(el=>el.id==='game');
+ const gameLogic=original.find(el=>el.tagName==='SCRIPT');
+ const howHead=findHeading('How Mystery Miles works');
+ const choicesHead=findHeading('Your journey, your choices');
+ const badgesHead=original.find(el=>el.id==='badges');
+ const badgeGrid=original.find(el=>el.querySelector?.('.badge-card'));
+ const customiseCard=original.find(el=>el.id==='customise');
+ const howIndex=original.indexOf(howHead);
+ const howCards=howHead?original.slice(howIndex+1,howIndex+4):[];
+ const home=document.createElement('section'),gameView=document.createElement('section'),customise=document.createElement('section'),badges=document.createElement('section'),profile=document.createElement('section');
+ [[home,'home'],[gameView,'game'],[customise,'customise'],[badges,'badges'],[profile,'profile']].forEach(([el,id])=>{el.className='screen';el.dataset.screen=id;});
+ home.classList.add('active');
+ [welcome,categories,banner,howHead,...howCards].filter(Boolean).forEach(el=>home.appendChild(el));
+ if(game)gameView.appendChild(game);
+ if(choicesHead)customise.appendChild(choicesHead);
+ if(customiseCard)customise.appendChild(customiseCard);
+ if(badgesHead)badges.appendChild(badgesHead);
+ if(badgeGrid)badges.appendChild(badgeGrid);
+ profile.innerHTML='<h1 class="screen-title">Your profile</h1><p class="screen-subtitle">Your Mystery Miles account and preferences.</p><div class="profile-card"><div class="profile-avatar">A</div><div><strong>Traveller</strong><p style="margin:4px 0 0;color:var(--muted);font-size:11px">Profile setup will be available when accounts are connected.</p></div></div><div class="section-head"><h2>Account settings</h2></div><div class="feature"><div class="feature-icon">🔒</div><div><strong>Privacy & account</strong><p>Account management is not connected in this prototype yet.</p></div></div>';
+ [home,gameView,customise,badges,profile].forEach(el=>main.appendChild(el));
+ if(gameLogic)main.appendChild(gameLogic);
+ const notice=original.find(el=>el.classList?.contains('notice'));
+ if(notice)main.appendChild(notice);
+ window.openTab=function(id){
+  const target=main.querySelector('[data-screen="'+id+'"]');if(!target)return;
+  main.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el===target));
+  document.querySelectorAll('.bottom [data-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===id));
+  window.scrollTo({top:0,behavior:'instant'});
+ };
+ document.querySelectorAll('.bottom [data-tab]').forEach(btn=>btn.addEventListener('click',()=>openTab(btn.dataset.tab)));
+})();
+</script>
 </main>
-<nav class="bottom" aria-label="App navigation"><a class="active" href="#top"><b>⌂</b>Home</a><a href="#game"><b>🎮</b>Game</a><a href="#customise" onclick="showNotice('Trip customisation will be available inside the app soon.')"><b>✧</b>Customise</a><a href="#badges"><b>🏅</b>Badges</a><a href="#profile" onclick="showNotice('Your profile will be available inside the app soon.')"><b>◉</b>Profile</a></nav>
+<nav class="bottom" aria-label="App navigation"><button class="active" type="button" data-tab="home"><b>⌂</b>Home</button><button type="button" data-tab="game"><b>🎮</b>Game</button><button type="button" data-tab="customise"><b>✧</b>Customise</button><button type="button" data-tab="badges"><b>🏅</b>Badges</button><button type="button" data-tab="profile"><b>◉</b>Profile</button></nav>
 <script>
 function showNotice(msg){const n=document.getElementById('notice');n.textContent=msg;n.style.display='block';setTimeout(()=>n.style.display='none',3500)}
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
